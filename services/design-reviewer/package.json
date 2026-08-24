@@ -1,0 +1,1 @@
+{"name":"design-reviewer","version":"1.0.0","private":true,"type":"module","scripts":{"review":"node review.mjs"}}

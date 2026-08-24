@@ -1,0 +1,10 @@
+{
+  "site": { "slug": "test-dedup", "defaultCurrency": "USD" },
+  "sources": [
+    {
+      "type": "web",
+      "origin": "https://httpbin.org",
+      "urls": []
+    }
+  ]
+}

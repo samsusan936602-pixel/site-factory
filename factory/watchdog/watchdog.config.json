@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "Factory Watchdog configuration — all thresholds, intervals, and policies are externalized here",
+
+  "pollIntervalSec": 60,
+  "dryRunDefault": true,
+
+  "heartbeat": {
+    "phases": {
+      "PLANNING":            { "periodSec": 60,  "graceSec": 300,  "check": true  },
+      "DESIGN_GENERATING":   { "periodSec": 60,  "graceSec": 300,  "check": true  },
+      "DESIGN_READY":        { "periodSec": 60,  "graceSec": 300,  "check": true  },
+      "PRODUCT_SOURCING":    { "periodSec": 120, "graceSec": 600,  "check": true  },
+      "BUILDING":            { "periodSec": 60,  "graceSec": 300,  "check": true  },
+      "SELF_REVIEW":         { "periodSec": 60,  "graceSec": 300,  "check": true  },
+      "READY_FOR_DEPLOY":    { "periodSec": 0,   "graceSec": 0,    "check": false },
+      "TRIAGE":             { "periodSec": 0,   "graceSec": 0,    "check": false },
+      "FAILED":             { "periodSec": 0,   "graceSec": 0,    "check": false }
+    },
+    "default": { "periodSec": 60, "graceSec": 300, "check": true }
+  },
+
+  "checks": {
+    "stateConsistency":       { "enabled": true,  "severity": "BLOCKING",  "autoFix": true  },
+    "heartbeatFreshness":     { "enabled": true,  "severity": "WARNING",   "autoFix": false },
+    "crossFileDrift":         { "enabled": true,  "severity": "BLOCKING",  "autoFix": true  },
+    "orphanSites":            { "enabled": true,  "severity": "WARNING",   "autoFix": true  },
+    "backlogLag":             { "enabled": true,  "severity": "BLOCKING",  "autoFix": true  },
+    "schedulerLiveness":      { "enabled": true,  "severity": "WARNING",   "autoFix": false },
+    "diskSpace":              { "enabled": true,  "severity": "BLOCKING",  "autoFix": false, "thresholdGB": 5 },
+    "portConflict":           { "enabled": true,  "severity": "WARNING",   "autoFix": false },
+    "nodeModulesIntegrity":   { "enabled": true,  "severity": "WARNING",   "autoFix": false },
+    "buildArtifacts":         { "enabled": true,  "severity": "BLOCKING",  "autoFix": false },
+    "duplicateSiteDirs":      { "enabled": true,  "severity": "WARNING",   "autoFix": false }
+  },
+
+  "reconcile": {
+    "maxFixesPerCycle": 1,
+    "sameFileCooldownSec": 300,
+    "consecutiveFailCooldownMin": 30,
+    "consecutiveFailThreshold": 3,
+    "readRetryCount": 3,
+    "readRetryDelayMs": 200,
+    "writeMtimeFreshnessMs": 2000,
+    "useFileLock": true
+  },
+
+  "alerts": {
+    "cooldownMin": 30,
+    "channels": ["console", "file"],
+    "filePath": "factory/alerts.json",
+    "maxAlerts": 200
+  },
+
+  "backups": {
+    "dir": "factory/watchdog-backups",
+    "maxCount": 50,
+    "maxAgeDays": 7,
+    "cleanupIntervalHours": 24
+  },
+
+  "watchdogStatePath": "factory/watchdog/watchdog-state.json",
+  "watchdogLogPath": "factory/watchdog/watchdog.log",
+
+  "paths": {
+    "factoryRoot": "factory",
+    "sitesRoot": "sites",
+    "registry": "factory/registry.json",
+    "backlog": "factory/backlog.json",
+    "deployStatus": "factory/deploy-status.json",
+    "factoryState": "factory/factory-state.json",
+    "stateLint": "services/state-lint/lint.mjs"
+  }
+}

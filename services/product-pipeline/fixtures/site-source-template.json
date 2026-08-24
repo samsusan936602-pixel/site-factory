@@ -1,0 +1,6 @@
+{
+  "site": { "slug": "[SITE-SLUG]", "defaultCurrency": "USD", "categories": [] },
+  "minProductsPerCategory": 20,
+  "minProductsPerSite": 80,
+  "sources": []
+}

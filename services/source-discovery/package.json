@@ -1,0 +1,8 @@
+{
+  "name": "@site-factory/source-discovery",
+  "version": "1.0.0",
+  "description": "Auto-discover scrapeable e-commerce sources from web by category keywords",
+  "type": "module",
+  "bin": { "discover": "./discover.mjs" },
+  "dependencies": {}
+}

@@ -1,0 +1,11 @@
+{
+  "site": { "slug": "local-demo", "defaultCurrency": "USD" },
+  "sources": [
+    {
+      "id": "local",
+      "type": "local",
+      "origin": "https://www.example.com",
+      "urls": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "lastTrendingDiscovery": "2026-07-17T04:59:24Z",
+  "lastUpdated": "2026-08-10T06:00:00Z",
+  "activeSites": [],
+  "completedSites": [
+    "SITE-001",
+    "SITE-002",
+    "SITE-003",
+    "SITE-004",
+    "SITE-005",
+    "SITE-006",
+    "SITE-007",
+    "SITE-008",
+    "SITE-009",
+    "SITE-010",
+    "SITE-011",
+    "SITE-012",
+    "SITE-013",
+    "SITE-014"
+  ],
+  "failedSites": [],
+  "triageQueue": [],
+  "registry": {
+    "portsInUse": [3200, 3201, 3203, 3204, 3205, 3206, 3207, 3208, 3209, 3210, 3211, 3212, 3213, 3214],
+    "nextAvailablePort": 3215
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "last_discovered": "2026-07-17T04:56:17.546Z",
+  "discovery_method": "manual_research_2026_07_15",
+  "existing_categories_count": 12,
+  "existing_categories": [
+    "furniture-small-decor",
+    "women-accessories",
+    "apple-3c-accessories",
+    "outdoor-gear",
+    "women-beauty",
+    "board-game-accessories",
+    "pet-supplies",
+    "musical-instrument-accessories",
+    "teacher-classroom-supplies",
+    "collectible-cards-protection",
+    "adult-craft-kits",
+    "stationery-journal-writing"
+  ],
+  "new_categories": [
+    {
+      "id": "fermentation-kits",
+      "name": "Fermentation & Home Brewing Kits",
+      "growth_rate": "58% YoY",
+      "avg_margin": "65-80%",
+      "competition": "Low",
+      "trend_signal": "58% YoY growth, DIY wellness trend, high LTV",
+      "source_urls": [
+        "https://sell.magento.com/trends"
+      ],
+      "products": [
+        "kombucha-kegs",
+        "kimchi-fermentation",
+        "sourdough-starter",
+        "beer-brewing-kits",
+        "wine-making",
+        "pickle-crocks"
+      ],
+      "keywords": [
+        "fermentation",
+        "home-brewing",
+        "kombucha",
+        "diy-food"
+      ],
+      "score": 205
+    },
+    {
+      "id": "health-supplements",
+      "name": "Health Supplements & Vitamins",
+      "growth_rate": "38% YoY",
+      "avg_margin": "65-80%",
+      "competition": "Medium",
+      "trend_signal": "Sustained wellness boom, preventive health, 38% YoY growth",
+      "source_urls": [
+        "https://sell.magento.com/trends/health-wellness"
+      ],
+      "products": [
+        "vitamins",
+        "supplements",
+        "protein-powder",
+        "probiotics",
+        "collagen",
+        "omega-3",
+        "magnesium"
+      ],
+      "keywords": [
+        "supplements",
+        "vitamins",
+        "wellness",
+        "health",
+        "nutrition"
+      ],
+      "score": 161
+    },
+    {
+      "id": "home-fragrance",
+      "name": "Home Fragrance & Candles",
+      "growth_rate": "33% YoY",
+      "avg_margin": "65-85%",
+      "competition": "Medium",
+      "trend_signal": "33% growth YoY, low entry barriers, subscription model friendly",
+      "source_urls": [
+        "https://sell.magento.com/trends/2026"
+      ],
+      "products": [
+        "scented-candles",
+        "wax-melts",
+        "reed-diffusers",
+        "essential-oil-blends",
+        "incense-sticks",
+        "room-sprays"
+      ],
+      "keywords": [
+        "candles",
+        "fragrance",
+        "home-fragrance",
+        "aromatherapy"
+      ],
+      "score": 151
+    },
+    {
+      "id": "personalized-gifts",
+      "name": "Personalized Gifts & Custom Items",
+      "growth_rate": "33% YoY",
+      "avg_margin": "55-70%",
+      "competition": "Low-Medium",
+      "trend_signal": "33% growth YoY, high margins, emotional purchase driver",
+      "source_urls": [
+        "https://sell.magento.com/trends"
+      ],
+      "products": [
+        "custom-jewelry",
+        "engraved-items",
+        "photo-gifts",
+        "custom-mugs",
+        "monogrammed-goods",
+        "name-necklaces"
+      ],
+      "keywords": [
+        "personalized",
+        "custom",
+        "engraved",
+        "monogrammed"
+      ],
+      "score": 151
+    },
+    {
+      "id": "sustainable-home-goods",
+      "name": "Sustainable & Eco-Friendly Home",
+      "growth_rate": "33% YoY",
+      "avg_margin": "65-80%",
+      "competition": "Medium",
+      "trend_signal": "Consumer willingness to pay premium for sustainable goods",
+      "source_urls": [
+        "https://sell.magento.com/trends"
+      ],
+      "products": [
+        "reusable-kitchen",
+        "beeswax-wraps",
+        "bamboo-products",
+        "compost-bins",
+        "eco-cleaning",
+        "cloth-napkins"
+      ],
+      "keywords": [
+        "sustainable",
+        "eco-friendly",
+        "zero-waste",
+        "green-home"
+      ],
+      "score": 151
+    },
+    {
+      "id": "home-organization",
+      "name": "Home Organization & Storage",
+      "growth_rate": "35% YoY",
+      "avg_margin": "60-75%",
+      "competition": "Medium",
+      "trend_signal": "Strong sustained demand, evergreen problem, practical products",
+      "source_urls": [
+        "https://sell.magento.com/trends"
+      ],
+      "products": [
+        "storage-bins",
+        "closet-organizers",
+        "desk-organizers",
+        "pantry-containers",
+        "drawer-dividers",
+        "wall-hooks"
+      ],
+      "keywords": [
+        "organization",
+        "storage",
+        "home-organization",
+        "declutter"
+      ],
+      "score": 150
+    },
+    {
+      "id": "educational-toys",
+      "name": "Educational Toys & Learning Kits",
+      "growth_rate": "35% YoY",
+      "avg_margin": "60-75%",
+      "competition": "Medium",
+      "trend_signal": "35% growth, evergreen demand, parental spending resilient",
+      "source_urls": [
+        "https://sell.magento.com/trends"
+      ],
+      "products": [
+        "stem-kits",
+        "coding-toys",
+        "science-experiments",
+        "magnetic-tiles",
+        "building-blocks",
+        "art-sets"
+      ],
+      "keywords": [
+        "educational-toys",
+        "stem",
+        "learning",
+        "kids"
+      ],
+      "score": 150
+    },
+    {
+      "id": "functional-beverages",
+      "name": "Functional Beverages & Drink Mixes",
+      "growth_rate": "30% YoY",
+      "avg_margin": "55-70%",
+      "competition": "Medium",
+      "trend_signal": "30% growth, 40% higher price point than standard, strong repeat rate",
+      "source_urls": [
+        "https://sell.magento.com/trends"
+      ],
+      "products": [
+        "collagen-drinks",
+        "adaptogen-lattes",
+        "electrolyte-mixes",
+        "mushroom-coffee",
+        "kombucha-kits",
+        "probiotic-sodas"
+      ],
+      "keywords": [
+        "functional-beverage",
+        "drink-mix",
+        "adaptogen",
+        "mushroom-coffee"
+      ],
+      "score": 135
+    },
+    {
+      "id": "smart-home-accessories",
+      "name": "Smart Home Accessories",
+      "growth_rate": "32% YoY",
+      "avg_margin": "50-65%",
+      "competition": "Medium",
+      "trend_signal": "Smart home penetration still growing, accessories complement devices",
+      "source_urls": [
+        "https://sell.magento.com/trends"
+      ],
+      "products": [
+        "smart-plugs",
+        "smart-led-strips",
+        "wifi-sensors",
+        "smart-door-locks",
+        "smart-curtains",
+        "usb-c-hubs"
+      ],
+      "keywords": [
+        "smart-home",
+        "smart-accessories",
+        "home-automation"
+      ],
+      "score": 134
+    },
+    {
+      "id": "specialty-coffee-tea",
+      "name": "Specialty Coffee & Tea",
+      "growth_rate": "28% YoY",
+      "avg_margin": "55-70%",
+      "competition": "High",
+      "trend_signal": "Specialty segment growing faster than mass market, subscription friendly",
+      "source_urls": [
+        "https://sell.magento.com/trends"
+      ],
+      "products": [
+        "single-origin-beans",
+        "matcha-powder",
+        "loose-leaf-tea",
+        "pour-over-sets",
+        "coffee-subscriptions",
+        "cold-brew-kits"
+      ],
+      "keywords": [
+        "specialty-coffee",
+        "tea",
+        "matcha",
+        "coffee-subscription"
+      ],
+      "score": 131
+    },
+    {
+      "id": "gaming-accessories",
+      "name": "Gaming Accessories & Peripherals",
+      "growth_rate": "12.5% CAGR",
+      "avg_margin": "50-65%",
+      "competition": "High",
+      "trend_signal": "12.5% CAGR through 2027, gaming peripheral segment, RGB lighting trends",
+      "source_urls": [
+        "https://sell.magento.com/trends"
+      ],
+      "products": [
+        "gaming-mousepads",
+        "rgb-lighting",
+        "controller-accessories",
+        "headset-stands",
+        "streaming-microphones",
+        "gaming-chairs"
+      ],
+      "keywords": [
+        "gaming",
+        "gaming-accessories",
+        "gaming-peripherals",
+        "rgb"
+      ],
+      "score": 95
+    }
+  ],
+  "excluded_due_to_overlap": [
+    {
+      "id": "premium-pet-wellness",
+      "name": "Premium Pet Wellness & Supplements",
+      "overlaps_with": [
+        "pet-supplies"
+      ]
+    }
+  ],
+  "summary": {
+    "total_discovered": 12,
+    "valid": 11,
+    "excluded_overlap": 1,
+    "top_picks": [
+      {
+        "id": "fermentation-kits",
+        "name": "Fermentation & Home Brewing Kits",
+        "score": 205
+      },
+      {
+        "id": "health-supplements",
+        "name": "Health Supplements & Vitamins",
+        "score": 161
+      },
+      {
+        "id": "home-fragrance",
+        "name": "Home Fragrance & Candles",
+        "score": 151
+      },
+      {
+        "id": "personalized-gifts",
+        "name": "Personalized Gifts & Custom Items",
+        "score": 151
+      },
+      {
+        "id": "sustainable-home-goods",
+        "name": "Sustainable & Eco-Friendly Home",
+        "score": 151
+      }
+    ]
+  }
+}

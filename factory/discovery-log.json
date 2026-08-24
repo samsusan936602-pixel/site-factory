@@ -1,0 +1,45 @@
+[
+  {
+    "lastRun": "2026-07-17T04:59:24.986Z",
+    "totalKnown": 14,
+    "excludedByOverlap": 2,
+    "validCategories": [
+      "health-supplements",
+      "home-fragrance",
+      "home-organization",
+      "specialty-coffee-tea",
+      "educational-toys",
+      "personalized-gifts",
+      "functional-beverages",
+      "natural-body-care",
+      "garden-seeds-starter",
+      "sleep-bedding-accessories",
+      "gaming-accessories",
+      "yoga-fitness",
+      "floral-tools",
+      "smart-home-accessories"
+    ]
+  },
+  {
+    "lastRun": "2026-08-01T00:00:00Z",
+    "totalKnown": 14,
+    "excludedByOverlap": 2,
+    "validCategories": [
+      "health-supplements",
+      "specialty-coffee-tea",
+      "home-organization",
+      "smart-home-accessories",
+      "educational-toys",
+      "mens-jewelry",
+      "personalized-gifts",
+      "functional-beverages",
+      "natural-body-care",
+      "garden-seeds-starter",
+      "sleep-bedding-accessories",
+      "gaming-accessories",
+      "yoga-fitness",
+      "floral-tools"
+    ],
+    "note": "Updated after SITE-013 and SITE-014 discovery and build completion"
+  }
+]

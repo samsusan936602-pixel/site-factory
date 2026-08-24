@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build and framework output
+.next/
+**/.next/
+out/
+**/out/
+dist/
+**/dist/
+build/
+**/build/
+coverage/
+.turbo/
+.cache/
+.vercel/
+*.tsbuildinfo
+
+# Local tooling and generated diagnostics
+.playwright-cli/
+**/.playwright-cli/
+.superpowers/
+**/.superpowers/
+*.log
+factory/watchdog-backups/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Finished/generated sites are managed separately
+sites/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

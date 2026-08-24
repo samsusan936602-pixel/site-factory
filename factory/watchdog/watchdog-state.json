@@ -1,0 +1,66 @@
+{
+  "startedAt": "2026-07-29T04:53:04.779Z",
+  "lastCheckAt": "2026-08-10T06:30:05.354Z",
+  "checkCount": 8,
+  "totalFixesApplied": 1,
+  "consecutiveFailures": 0,
+  "cooldownUntil": null,
+  "fixHistory": [
+    {
+      "cycle": 4,
+      "timestamp": "2026-08-10T06:00:00.000Z",
+      "fix": "Manual reconciliation: registry.json, backlog.json, deploy-status.json, factory-state.json synced for SITE-007 through SITE-014; alerts cleared"
+    }
+  ],
+  "alertHistory": [
+    {
+      "key": "schedulerLiveness:WARNING",
+      "timestamp": "2026-07-29T04:53:04.810Z",
+      "message": "factory-state.json missing"
+    },
+    {
+      "key": "schedulerLiveness:WARNING",
+      "timestamp": "2026-08-06T07:32:39.457Z",
+      "message": "factory-state.json missing"
+    },
+    {
+      "key": "crossFileDrift:BLOCKING",
+      "timestamp": "2026-08-06T07:32:39.465Z",
+      "message": "2 drift error(s), 0 fixable"
+    },
+    {
+      "key": "schedulerLiveness:WARNING",
+      "timestamp": "2026-08-10T05:57:05.574Z",
+      "message": "factory-state.json missing"
+    },
+    {
+      "key": "crossFileDrift:BLOCKING",
+      "timestamp": "2026-08-10T05:57:05.578Z",
+      "message": "2 drift error(s), 0 fixable"
+    },
+    {
+      "key": "manualReconcile:INFO",
+      "timestamp": "2026-08-10T06:00:00.000Z",
+      "message": "All drift resolved: factory-state.json created, registry/backlog/deploy-status synced for 14 sites, alerts cleared"
+    },
+    {
+      "key": "schedulerLiveness:WARNING",
+      "timestamp": "2026-08-10T06:18:26.645Z",
+      "message": "lastTrendingDiscovery 34639min ago — scheduler likely not running"
+    },
+    {
+      "key": "buildArtifacts:BLOCKING",
+      "timestamp": "2026-08-10T06:26:57.271Z",
+      "message": "6 site(s) with missing build artifacts"
+    }
+  ],
+  "lastResults": {
+    "cycle": 8,
+    "timestamp": "2026-08-10T06:30:05.354Z",
+    "duration": 250,
+    "pass": 10,
+    "warn": 1,
+    "fail": 0,
+    "fixesApplied": 0
+  }
+}

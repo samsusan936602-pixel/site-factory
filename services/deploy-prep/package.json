@@ -1,0 +1,1 @@
+{"name":"deploy-prep","version":"1.0.0","private":true,"type":"module","scripts":{"validate":"node validate.mjs","deploy":"node deploy.mjs","status":"node status.mjs --all"}}

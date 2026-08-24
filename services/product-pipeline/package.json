@@ -1,0 +1,20 @@
+{
+  "name": "site-factory-product-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "product-pipeline": "./cli.mjs"
+  },
+  "scripts": {
+    "pipeline:run": "node cli.mjs",
+    "pipeline:sample": "node cli.mjs --source ./fixtures/sample-source.json --out ./out/sample",
+    "test": "node --test test/*.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

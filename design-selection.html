@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Factory - Design Selection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f5f5f5; color: #1a1a1a; }
+    
+    .header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: white;
+    }
+    .header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+    .header p { opacity: 0.8; font-size: 1.1rem; }
+    
+    .designs {
+      max-width: 1400px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 30px;
+    }
+    
+    .design-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .design-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    }
+    .design-card.selected {
+      outline: 3px solid #007bff;
+      outline-offset: 3px;
+    }
+    
+    .design-preview {
+      height: 300px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .design-info {
+      padding: 24px;
+    }
+    .design-info h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .design-info .style-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .design-info p { color: #666; line-height: 1.6; font-size: 0.95rem; }
+    
+    .color-palette {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .color-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    
+    .select-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    /* Design 1: Warm Earthy (Coffee/Tea) */
+    .design-1 .design-preview {
+      background: linear-gradient(180deg, #F5F0E8 0%, #E8DFD0 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .design-1 .mock-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(139,90,43,0.2);
+    }
+    .design-1 .mock-nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #5D4037;
+    }
+    .design-1 .mock-nav .nav-links { display: flex; gap: 20px; }
+    .design-1 .mock-nav .nav-links span {
+      font-size: 0.85rem;
+      color: #5D4037;
+      opacity: 0.8;
+    }
+    .design-1 .mock-hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .design-1 .mock-hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #3E2723;
+      margin-bottom: 8px;
+    }
+    .design-1 .mock-hero p { color: #5D4037; font-size: 0.9rem; }
+    .design-1 .mock-btn {
+      margin-top: 16px;
+      padding: 10px 24px;
+      background: #5D4037;
+      color: white;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      display: inline-block;
+    }
+    .design-1 .style-tag { background: #EFEBE9; color: #5D4037; }
+    .design-1 .select-btn { background: #5D4037; color: white; }
+    .design-1 .select-btn:hover { background: #4E342E; }
+    
+    /* Design 2: Clean Minimal (Organization) */
+    .design-2 .design-preview {
+      background: #FAFAFA;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .design-2 .mock-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #EEEEEE;
+    }
+    .design-2 .mock-nav .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+    .design-2 .mock-nav .nav-links { display: flex; gap: 20px; }
+    .design-2 .mock-nav .nav-links span {
+      font-size: 0.85rem;
+      color: #757575;
+    }
+    .design-2 .mock-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 20px 0;
+    }
+    .design-2 .mock-card {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .design-2 .mock-card .img-placeholder {
+      height: 60px;
+      background: #F5F5F5;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .design-2 .mock-card .text-line {
+      height: 8px;
+      background: #E0E0E0;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .design-2 .mock-card .text-line:last-child { width: 60%; }
+    .design-2 .style-tag { background: #F5F5F5; color: #212121; }
+    .design-2 .select-btn { background: #212121; color: white; }
+    .design-2 .select-btn:hover { background: #424242; }
+    
+    /* Design 3: Luxury Elegant (Jewelry/Premium) */
+    .design-3 .design-preview {
+      background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .design-3 .mock-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(212,175,55,0.3);
+    }
+    .design-3 .mock-nav .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #D4AF37;
+      letter-spacing: 2px;
+    }
+    .design-3 .mock-nav .nav-links { display: flex; gap: 20px; }
+    .design-3 .mock-nav .nav-links span {
+      font-size: 0.8rem;
+      color: #FFFFFF;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .design-3 .mock-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .design-3 .mock-hero .accent-line {
+      width: 40px;
+      height: 2px;
+      background: #D4AF37;
+      margin-bottom: 16px;
+    }
+    .design-3 .mock-hero h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: #FFFFFF;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .design-3 .mock-hero p { color: rgba(255,255,255,0.6); font-size: 0.85rem; letter-spacing: 0.5px; }
+    .design-3 .mock-btn {
+      margin-top: 20px;
+      padding: 12px 32px;
+      border: 1px solid #D4AF37;
+      color: #D4AF37;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .design-3 .style-tag { background: rgba(212,175,55,0.2); color: #D4AF37; }
+    .design-3 .select-btn { background: #D4AF37; color: #1A1A1A; }
+    .design-3 .select-btn:hover { background: #C5A028; }
+    
+    .footer-note {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Site Factory - Design Selection</h1>
+    <p>Choose a design style for your e-commerce site. Select one to proceed.</p>
+  </div>
+  
+  <div class="designs">
+    <!-- Design 1: Warm Earthy -->
+    <div class="design-card design-1" onclick="selectDesign(1)">
+      <div class="design-preview">
+        <div class="mock-nav">
+          <div class="logo">Brew & Leaf</div>
+          <div class="nav-links">
+            <span>Shop</span>
+            <span>About</span>
+            <span>Cart</span>
+          </div>
+        </div>
+        <div class="mock-hero">
+          <h2>Discover Something Special</h2>
+          <p>Premium coffee & tea accessories for your home</p>
+          <div class="mock-btn">Shop Now</div>
+        </div>
+      </div>
+      <div class="design-info">
+        <span class="style-tag">Warm Earthy</span>
+        <h3>Playfair Display + Inter</h3>
+        <p>Warm brown tones with elegant serif headings. Perfect for coffee, tea, food, and artisan products. Creates a cozy, inviting atmosphere.</p>
+        <div class="color-palette">
+          <div class="color-swatch" style="background: #5D4037;"></div>
+          <div class="color-swatch" style="background: #8D6E63;"></div>
+          <div class="color-swatch" style="background: #D7CCC8;"></div>
+          <div class="color-swatch" style="background: #F5F0E8;"></div>
+          <div class="color-swatch" style="background: #3E2723;"></div>
+        </div>
+      </div>
+      <button class="select-btn">Select This Design</button>
+    </div>
+    
+    <!-- Design 2: Clean Minimal -->
+    <div class="design-card design-2" onclick="selectDesign(2)">
+      <div class="design-preview">
+        <div class="mock-nav">
+          <div class="logo">ORGANIZE</div>
+          <div class="nav-links">
+            <span>Products</span>
+            <span>Solutions</span>
+            <span>About</span>
+          </div>
+        </div>
+        <div class="mock-grid">
+          <div class="mock-card">
+            <div class="img-placeholder"></div>
+            <div class="text-line"></div>
+            <div class="text-line"></div>
+          </div>
+          <div class="mock-card">
+            <div class="img-placeholder"></div>
+            <div class="text-line"></div>
+            <div class="text-line"></div>
+          </div>
+          <div class="mock-card">
+            <div class="img-placeholder"></div>
+            <div class="text-line"></div>
+            <div class="text-line"></div>
+          </div>
+        </div>
+      </div>
+      <div class="design-info">
+        <span class="style-tag">Clean Minimal</span>
+        <h3>Space Grotesk + Inter</h3>
+        <p>Pure white with subtle grays. Modern, functional aesthetic. Ideal for home organization, tech accessories, and minimalist products.</p>
+        <div class="color-palette">
+          <div class="color-swatch" style="background: #212121;"></div>
+          <div class="color-swatch" style="background: #757575;"></div>
+          <div class="color-swatch" style="background: #E0E0E0;"></div>
+          <div class="color-swatch" style="background: #FAFAFA;"></div>
+          <div class="color-swatch" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+        </div>
+      </div>
+      <button class="select-btn">Select This Design</button>
+    </div>
+    
+    <!-- Design 3: Luxury Elegant -->
+    <div class="design-card design-3" onclick="selectDesign(3)">
+      <div class="design-preview">
+        <div class="mock-nav">
+          <div class="logo">MAISON</div>
+          <div class="nav-links">
+            <span>Collections</span>
+            <span>Story</span>
+            <span>Contact</span>
+          </div>
+        </div>
+        <div class="mock-hero">
+          <div class="accent-line"></div>
+          <h2>Timeless Elegance</h2>
+          <p>Luxury accessories crafted with precision</p>
+          <div class="mock-btn">Explore Collection</div>
+        </div>
+      </div>
+      <div class="design-info">
+        <span class="style-tag">Luxury Elegant</span>
+        <h3>Cormorant Garamond + Manrope</h3>
+        <p>Dark background with gold accents. Sophisticated, premium feel. Perfect for jewelry, luxury goods, and high-end products.</p>
+        <div class="color-palette">
+          <div class="color-swatch" style="background: #1A1A1A;"></div>
+          <div class="color-swatch" style="background: #D4AF37;"></div>
+          <div class="color-swatch" style="background: #2D2D2D;"></div>
+          <div class="color-swatch" style="background: #FFFFFF;"></div>
+          <div class="color-swatch" style="background: #4A4A4A;"></div>
+        </div>
+      </div>
+      <button class="select-btn">Select This Design</button>
+    </div>
+  </div>
+  
+  <div class="footer-note">
+    <p>After selection, the factory will generate the complete site with this design system.</p>
+  </div>
+  
+  <script>
+    let selectedDesign = null;
+    
+    function selectDesign(num) {
+      // Remove previous selection
+      document.querySelectorAll('.design-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      
+      // Add selection to clicked card
+      document.querySelector(`.design-${num}`).classList.add('selected');
+      selectedDesign = num;
+      
+      // Store selection
+      localStorage.setItem('selectedDesign', num);
+      
+      // Scroll to selected card
+      document.querySelector(`.design-${num}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    
+    // Check for saved selection
+    const saved = localStorage.getItem('selectedDesign');
+    if (saved) {
+      selectDesign(parseInt(saved));
+    }
+  </script>
+</body>
+</html>

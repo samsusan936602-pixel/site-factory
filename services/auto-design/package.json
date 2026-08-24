@@ -1,0 +1,13 @@
+{
+  "name": "site-factory-auto-design",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "auto-design": "./engine.mjs"
+  },
+  "scripts": {
+    "generate": "node engine.mjs",
+    "test": "node --test test/*.mjs"
+  }
+}

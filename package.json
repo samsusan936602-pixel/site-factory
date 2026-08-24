@@ -1,0 +1,10 @@
+{
+  "name": "site-factory",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Automated e-commerce site factory",
+  "dependencies": {
+    "sharp": "^0.33.0"
+  }
+}

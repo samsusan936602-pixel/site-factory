@@ -1,0 +1,8 @@
+{
+  "name": "@site-factory/category-discovery",
+  "version": "1.0.0",
+  "description": "Trending category auto-discovery from web signals",
+  "type": "module",
+  "bin": { "discover": "./discovery.mjs" },
+  "dependencies": {}
+}

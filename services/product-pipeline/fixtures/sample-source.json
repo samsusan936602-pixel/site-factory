@@ -1,0 +1,14 @@
+{
+  "site": { "slug": "demo-store", "defaultCurrency": "USD" },
+  "sources": [
+    {
+      "id": "jsonld-demo",
+      "type": "jsonld",
+      "origin": "https://www.dicegamedepot.com",
+      "urls": [
+        "https://www.dicegamedepot.com/dice-trays-and-towers/"
+      ],
+      "delayMs": 1200
+    }
+  ]
+}
