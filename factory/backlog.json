@@ -4,10 +4,18 @@
     "lastUpdated": "2026-08-10T06:00:00Z",
     "discoveredFrom": "web-research-2026-07-31 + Shopify trending 2025-2026",
     "existingUserCategories": [
-      "furniture-small-decor", "women-accessories", "apple-3c-accessories",
-      "outdoor-gear", "women-beauty", "board-game-accessories",
-      "pet-supplies", "musical-instrument-accessories", "teacher-classroom-supplies",
-      "collectible-cards-protection", "adult-craft-kits", "stationery-journal-writing"
+      "furniture-small-decor",
+      "women-accessories",
+      "apple-3c-accessories",
+      "outdoor-gear",
+      "women-beauty",
+      "board-game-accessories",
+      "pet-supplies",
+      "musical-instrument-accessories",
+      "teacher-classroom-supplies",
+      "collectible-cards-protection",
+      "adult-craft-kits",
+      "stationery-journal-writing"
     ]
   },
   "queue": [
@@ -15,7 +23,15 @@
       "id": "SITE-001",
       "category": "health-supplements",
       "name": "Health Supplements & Vitamins",
-      "keywords": ["vitamins", "supplements", "protein powder", "probiotics", "collagen", "omega-3", "magnesium"],
+      "keywords": [
+        "vitamins",
+        "supplements",
+        "protein powder",
+        "probiotics",
+        "collagen",
+        "omega-3",
+        "magnesium"
+      ],
       "growth_rate": "38% YoY",
       "avg_margin": "65-80%",
       "competition": "Medium",
@@ -30,7 +46,14 @@
       "id": "SITE-002",
       "category": "home-fragrance",
       "name": "Home Fragrance & Candles",
-      "keywords": ["scented candles", "wax melts", "reed diffusers", "essential oil blends", "incense sticks", "room sprays"],
+      "keywords": [
+        "scented candles",
+        "wax melts",
+        "reed diffusers",
+        "essential oil blends",
+        "incense sticks",
+        "room sprays"
+      ],
       "growth_rate": "33% YoY",
       "avg_margin": "65-85%",
       "competition": "Medium",
@@ -46,7 +69,14 @@
       "id": "SITE-003",
       "category": "home-organization",
       "name": "Home Organization & Storage",
-      "keywords": ["storage bins", "closet organizers", "desk organizers", "pantry containers", "drawer dividers", "wall hooks"],
+      "keywords": [
+        "storage bins",
+        "closet organizers",
+        "desk organizers",
+        "pantry containers",
+        "drawer dividers",
+        "wall hooks"
+      ],
       "growth_rate": "35% YoY",
       "avg_margin": "60-75%",
       "competition": "Medium",
@@ -61,7 +91,13 @@
       "id": "SITE-004",
       "category": "specialty-coffee-tea",
       "name": "Smart Home Accessories",
-      "keywords": ["smart plugs", "smart LED strips", "WiFi sensors", "smart door locks", "USB-C hubs"],
+      "keywords": [
+        "smart plugs",
+        "smart LED strips",
+        "WiFi sensors",
+        "smart door locks",
+        "USB-C hubs"
+      ],
       "growth_rate": "32% YoY",
       "avg_margin": "50-65%",
       "competition": "Medium",
@@ -77,7 +113,14 @@
       "id": "SITE-005",
       "category": "educational-toys",
       "name": "Educational Toys & Learning Kits",
-      "keywords": ["STEM kits", "coding toys", "science experiments", "magnetic tiles", "building blocks", "art sets"],
+      "keywords": [
+        "STEM kits",
+        "coding toys",
+        "science experiments",
+        "magnetic tiles",
+        "building blocks",
+        "art sets"
+      ],
       "growth_rate": "35% YoY",
       "avg_margin": "60-75%",
       "competition": "Medium",
@@ -92,7 +135,14 @@
       "id": "SITE-006",
       "category": "mens-jewelry",
       "name": "Men's Jewelry & Accessories",
-      "keywords": ["necklaces", "rings", "bracelets", "earrings", "watches", "cufflinks"],
+      "keywords": [
+        "necklaces",
+        "rings",
+        "bracelets",
+        "earrings",
+        "watches",
+        "cufflinks"
+      ],
       "growth_rate": "30% YoY",
       "avg_margin": "55-70%",
       "competition": "Low-Medium",
@@ -107,7 +157,13 @@
       "id": "SITE-007",
       "category": "personalized-gifts",
       "name": "Personalized Gifts & Custom Items",
-      "keywords": ["custom jewelry", "engraved items", "photo gifts", "custom mugs", "monogrammed goods"],
+      "keywords": [
+        "custom jewelry",
+        "engraved items",
+        "photo gifts",
+        "custom mugs",
+        "monogrammed goods"
+      ],
       "growth_rate": "33% YoY",
       "avg_margin": "55-70%",
       "competition": "Low-Medium",
@@ -122,7 +178,13 @@
       "id": "SITE-008",
       "category": "functional-beverages",
       "name": "Functional Beverages & Drink Mixes",
-      "keywords": ["collagen drinks", "adaptogen lattes", "electrolyte mixes", "mushroom coffee", "kombucha kits"],
+      "keywords": [
+        "collagen drinks",
+        "adaptogen lattes",
+        "electrolyte mixes",
+        "mushroom coffee",
+        "kombucha kits"
+      ],
       "growth_rate": "30% YoY",
       "avg_margin": "55-70%",
       "competition": "Medium",
@@ -137,7 +199,16 @@
       "id": "SITE-009",
       "category": "natural-body-care",
       "name": "Natural Body Care & Bath Products",
-      "keywords": ["natural soap", "shampoo bars", "body wash", "body mist", "bath bombs", "natural deodorant", "body lotion", "bath salts"],
+      "keywords": [
+        "natural soap",
+        "shampoo bars",
+        "body wash",
+        "body mist",
+        "bath bombs",
+        "natural deodorant",
+        "body lotion",
+        "bath salts"
+      ],
       "growth_rate": "538% YoY (body mist), 37% YoY (pet shampoo), steady high demand",
       "avg_margin": "65-80%",
       "competition": "Medium",
@@ -152,7 +223,16 @@
       "id": "SITE-010",
       "category": "garden-seeds-starter",
       "name": "Garden Seeds & Starter Kits",
-      "keywords": ["seeds", "seed tape", "starter kits", "garden tools", "potting", "planters", "grow lights", "compost bins"],
+      "keywords": [
+        "seeds",
+        "seed tape",
+        "starter kits",
+        "garden tools",
+        "potting",
+        "planters",
+        "grow lights",
+        "compost bins"
+      ],
       "growth_rate": "681% YoY (seeds), 555% YoY (pesticides), 33% YoY (sustainable goods)",
       "avg_margin": "55-70%",
       "competition": "Medium",
@@ -167,7 +247,16 @@
       "id": "SITE-011",
       "category": "sleep-bedding-accessories",
       "name": "Sleep & Bedding Accessories",
-      "keywords": ["pillows", "eye masks", "weighted blankets", "sheets", "sleep masks", "aromatherapy", "bedding sets", "mattress toppers"],
+      "keywords": [
+        "pillows",
+        "eye masks",
+        "weighted blankets",
+        "sheets",
+        "sleep masks",
+        "aromatherapy",
+        "bedding sets",
+        "mattress toppers"
+      ],
       "growth_rate": "Steady high demand, sleep wellness category growing 25%+ YoY",
       "avg_margin": "60-75%",
       "competition": "Medium",
@@ -182,7 +271,13 @@
       "id": "SITE-012",
       "category": "gaming-accessories",
       "name": "Gaming Accessories & Peripherals",
-      "keywords": ["gaming mousepads", "RGB lighting", "controller accessories", "headset stands", "streaming microphones"],
+      "keywords": [
+        "gaming mousepads",
+        "RGB lighting",
+        "controller accessories",
+        "headset stands",
+        "streaming microphones"
+      ],
       "growth_rate": "12.5% CAGR, 657% YoY (game controllers)",
       "avg_margin": "50-65%",
       "competition": "High",
@@ -197,7 +292,15 @@
       "id": "SITE-013",
       "category": "yoga-fitness",
       "name": "Yoga & Fitness Accessories",
-      "keywords": ["yoga mats", "yoga blocks", "resistance bands", "foam rollers", "yoga bags", "yoga straps", "yoga towels"],
+      "keywords": [
+        "yoga mats",
+        "yoga blocks",
+        "resistance bands",
+        "foam rollers",
+        "yoga bags",
+        "yoga straps",
+        "yoga towels"
+      ],
       "growth_rate": "30% YoY",
       "avg_margin": "55-70%",
       "competition": "Medium",
@@ -212,7 +315,14 @@
       "id": "SITE-014",
       "category": "floral-tools",
       "name": "Floral Design Tools & Supplies",
-      "keywords": ["floral foam", "artificial stems", "vases", "DIY flower kits", "decorative botanicals", "wedding floral supplies"],
+      "keywords": [
+        "floral foam",
+        "artificial stems",
+        "vases",
+        "DIY flower kits",
+        "decorative botanicals",
+        "wedding floral supplies"
+      ],
       "growth_rate": "28% YoY",
       "avg_margin": "55-75%",
       "competition": "Low-Medium",
@@ -222,6 +332,44 @@
       "siteDir": "site-014-floral-tools",
       "createdAt": "2026-08-01T00:00:00Z",
       "completedAt": "2026-08-09T00:00:00Z"
+    },
+    {
+      "id": "SITE-015",
+      "category": "sim-racing-accessories",
+      "name": "Sim Racing Accessories",
+      "keywords": [
+        "sim racing rig",
+        "wheel stand",
+        "pedals",
+        "cockpit",
+        "racing seat",
+        "shifter mount"
+      ],
+      "priority": 15,
+      "status": "completed",
+      "siteDir": "site-015-sim-racing-accessories",
+      "createdAt": "2026-09-24T06:16:18.945Z",
+      "completedAt": "2026-09-24T06:16:18.946Z",
+      "importedBy": "reconcile-ledgers.mjs"
+    },
+    {
+      "id": "SITE-016",
+      "category": "cycling-accessories",
+      "name": "Cycling Accessories",
+      "keywords": [
+        "bike mount",
+        "saddle pack",
+        "cycling tools",
+        "frame bag",
+        "bottle cage",
+        "repair kit"
+      ],
+      "priority": 16,
+      "status": "completed",
+      "siteDir": "site-016-cycling-accessories",
+      "createdAt": "2026-09-24T06:16:18.946Z",
+      "completedAt": "2026-09-24T06:16:18.946Z",
+      "importedBy": "reconcile-ledgers.mjs"
     }
   ],
   "settings": {

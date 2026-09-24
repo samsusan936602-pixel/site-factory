@@ -1,5 +1,7 @@
 # Factory Scheduler Agent — SKILL.md
 
+> Current factory guidance: [FACTORY-HANDOFF-v11.md](../FACTORY-HANDOFF-v11.md) and [BUILD-STANDARDS.md](../BUILD-STANDARDS.md). This file describes the legacy pipeline, not proof that its templates or checks implement v11. Reconcile the ledgers before allocation: SITE-001–016 are built, while current JSON records end at 014. Follow current user/runtime authorization for delegation, daemon execution and deployment.
+
 ## Role
 Orchestrates the entire site factory pipeline. Reads backlog, allocates ports, runs 7-phase pipeline per site.
 

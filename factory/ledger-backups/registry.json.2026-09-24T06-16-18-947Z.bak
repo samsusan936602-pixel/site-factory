@@ -1,0 +1,104 @@
+{
+  "portsInUse": [3200, 3201, 3203, 3204, 3205, 3206, 3207, 3208, 3209, 3210, 3211, 3212, 3213, 3214],
+  "servers": {},
+  "sites": {
+    "SITE-001": {
+      "dir": "site-001-health-supplements",
+      "category": "health-supplements",
+      "port": 3200,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-002": {
+      "dir": "site-002-coffee-tea",
+      "category": "specialty-coffee-tea",
+      "port": 3201,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-003": {
+      "dir": "site-003-home-organization",
+      "category": "home-organization",
+      "port": 3203,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-004": {
+      "dir": "site-004-smart-home",
+      "category": "smart-home-accessories",
+      "port": 3204,
+      "status": "completed",
+      "phase": "DEPLOY_PREP"
+    },
+    "SITE-005": {
+      "dir": "site-005-educational-toys",
+      "category": "educational-toys",
+      "port": 3205,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-006": {
+      "dir": "site-006-mens-jewelry",
+      "category": "mens-jewelry",
+      "port": 3206,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-007": {
+      "dir": "site-007-personalized-gifts",
+      "category": "personalized-gifts",
+      "port": 3207,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-008": {
+      "dir": "site-008-functional-beverages",
+      "category": "functional-beverages",
+      "port": 3208,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-009": {
+      "dir": "site-009-natural-body-care",
+      "category": "natural-body-care",
+      "port": 3209,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-010": {
+      "dir": "site-010-garden-seeds",
+      "category": "garden-seeds-starter",
+      "port": 3210,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-011": {
+      "dir": "site-011-sleep-bedding",
+      "category": "sleep-bedding-accessories",
+      "port": 3211,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-012": {
+      "dir": "site-012-gaming-peripherals",
+      "category": "gaming-accessories",
+      "port": 3212,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-013": {
+      "dir": "site-013-yoga-fitness",
+      "category": "yoga-fitness",
+      "port": 3213,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-014": {
+      "dir": "site-014-floral-tools",
+      "category": "floral-tools",
+      "port": 3214,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    }
+  }
+}

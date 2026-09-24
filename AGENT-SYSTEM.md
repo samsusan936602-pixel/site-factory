@@ -1,5 +1,7 @@
 # Site Factory — 多Agent架构与职责分工 v4.0
 
+> **历史架构参考。当前执行规则以 [BUILD-STANDARDS.md](./BUILD-STANDARDS.md) 和 [FACTORY-HANDOFF-v11.md](./FACTORY-HANDOFF-v11.md) 为准。** 角色可以由单个执行者承担，委派遵循用户/运行环境授权；旧文中的强制多 Agent、Double-Bezel、固定八区段、字体黑名单、CDN 图与“差异度”数字等不再作为通用门槛。实际 scheduler/状态 schema 的 v11 迁移仍是待实施工作。
+
 > 2026-07-22 重构  
 > 核心目标：Agent隔离 + 清晰职责 + 高级感设计 + Skill驱动
 

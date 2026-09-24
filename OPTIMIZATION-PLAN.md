@@ -1,5 +1,7 @@
 # Site Factory 优化方案
 
+> **历史方案。** 当前按 [FACTORY-RETROSPECTIVE-v11.md](./FACTORY-RETROSPECTIVE-v11.md) 的 P0/P1/P2 工程清单及 [BUILD-STANDARDS.md](./BUILD-STANDARDS.md) 执行。下方组件库、自动生成描述、部署平台和工时估计均不是本轮已确认或已实现状态。
+
 ## 一、UI/UX 升级（参考 YourNextStore + shadcn/ui）
 
 ### 1. 引入 shadcn/ui 组件库

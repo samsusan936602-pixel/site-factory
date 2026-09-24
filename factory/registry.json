@@ -1,5 +1,22 @@
 {
-  "portsInUse": [3200, 3201, 3203, 3204, 3205, 3206, 3207, 3208, 3209, 3210, 3211, 3212, 3213, 3214],
+  "portsInUse": [
+    3200,
+    3201,
+    3203,
+    3204,
+    3205,
+    3206,
+    3207,
+    3208,
+    3209,
+    3210,
+    3211,
+    3212,
+    3213,
+    3214,
+    3215,
+    3216
+  ],
   "servers": {},
   "sites": {
     "SITE-001": {
@@ -97,6 +114,20 @@
       "dir": "site-014-floral-tools",
       "category": "floral-tools",
       "port": 3214,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-015": {
+      "dir": "site-015-sim-racing-accessories",
+      "category": "sim-racing-accessories",
+      "port": 3215,
+      "status": "completed",
+      "phase": "READY_FOR_DEPLOY"
+    },
+    "SITE-016": {
+      "dir": "site-016-cycling-accessories",
+      "category": "cycling-accessories",
+      "port": 3216,
       "status": "completed",
       "phase": "READY_FOR_DEPLOY"
     }

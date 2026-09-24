@@ -1,0 +1,19 @@
+{
+  "name": "site-factory-browser-audit",
+  "private": true,
+  "type": "commonjs",
+  "description": "Persistent browser QA harness for factory sites (migrated off Temp). Parameterized base URL + browser path.",
+  "scripts": {
+    "audit": "node final-browser.cjs",
+    "journey": "node journey.cjs",
+    "preview": "node preview.cjs",
+    "smoke": "node smoke.cjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.11.1",
+    "playwright": "1.58.2"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

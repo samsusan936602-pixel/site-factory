@@ -31,6 +31,9 @@ factory/watchdog-backups/
 !.env.example
 *.local
 
+# QA evidence (regenerable reports + screenshots)
+qa/browser-audit/evidence/
+
 # Finished/generated sites are managed separately
 sites/
 

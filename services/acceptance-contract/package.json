@@ -1,0 +1,16 @@
+{
+  "name": "site-factory-acceptance-contract",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Parameterized per-site acceptance contract. Derives expectations from site config (categories, domain, product counts) and asserts routes/API/data consistency.",
+  "bin": {
+    "acceptance-contract": "./validate.mjs"
+  },
+  "scripts": {
+    "validate": "node validate.mjs"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

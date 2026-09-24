@@ -1,5 +1,8 @@
 # Site Factory - Error Log & Lessons Learned
 
+> 当前执行标准：[BUILD-STANDARDS.md](./BUILD-STANDARDS.md)；本轮复盘：[FACTORY-RETROSPECTIVE-v11.md](./FACTORY-RETROSPECTIVE-v11.md)。旧条目的 Fix/Prevention 是当时处理方式，冲突时以当前标准为准。
+> 编号不连续：本轮追加前有 66 个 Error 标题，最大编号 112；新增 Error 113～132 共 20 条。不要将最大编号当成记录条数。
+
 ## 2026-07-19 Site-003 Home Organization Build Errors
 
 ### Error 1: tsconfig.json paths pointing to wrong directory
@@ -385,3 +388,153 @@
 - **Problem**: Using the Edit tool to modify fix-and-generate.cjs, the oldString matched imprecisely, leaving the old code block alongside the new one. This caused products to be pushed twice and category counts to be wrong.
 - **Fix**: Read the full file, identified the duplicate block, and removed it with a precise edit.
 - **Prevention**: After editing large scripts with the Edit tool, always Read the file to verify no duplicate blocks remain. For large scripts (100+ lines), prefer full rewrite with Write over incremental Edit.
+
+---
+
+## SITE-016 与 16 站工厂收官复盘（2026-09-23）
+
+以下记录来源于 SITE-016 已执行审计/修复，以及本轮对工厂文档、目录、账本的核对。站点修复不代表相同能力已批量迁移到所有站；工厂级待实施项见 v11 复盘。
+
+### Error 113: Tailwind automatic scanning polluted generated CSS
+- **Problem**: SITE-016 dev returned 500; generated class candidates contained invalid control characters.
+- **Fix**: Explicit `source(none)` and TS/TSX source paths restored compilation.
+- **Prevention**: Bound source discovery; exclude build output, dependencies, binary artifacts and QA evidence. Add new directories intentionally.
+- **Verify**: Clean dev compilation, production build, browser stylesheet and interaction checks.
+
+### Error 114: Font imports passed while the rendered heading used a system font
+- **Problem**: Syne/Archivo imports existed, but ambiguous Tailwind font utilities and variable wiring left the home H1 rendered as Segoe UI Black.
+- **Fix**: Separate next/font variables, theme aliases and explicit font-display/font-body utilities; keep compatibility for legacy content.
+- **Prevention**: Check actual family application and loaded glyphs, not only the presence of an import or variable.
+- **Verify**: Browser font inspection and desktop/mobile typography screenshots.
+
+### Error 115: HTTP 200 hid blocked development JavaScript
+- **Problem**: Next 16 served HTML to 127.0.0.1 but blocked dev JS resources; screenshots rendered while quantity buttons did nothing.
+- **Fix**: Configure the required loopback allowedDevOrigins and verify script loading.
+- **Prevention**: Readiness requires a real client-side state change plus resource/hydration checks.
+- **Verify**: Quantity changes, search/filter navigation and cart open/close in the browser.
+
+### Error 116: Structure audits were mistaken for behavioral and visual acceptance
+- **Problem**: 153 source-string checks passed despite broken quantities, wrong fonts, low contrast and mobile layouts.
+- **Fix**: Add behavior, geometry, axe, production render and negative-route verification alongside the existing baseline.
+- **Prevention**: Class names, component names and comments are supporting evidence, not proof of correct output. Do not add tokens merely to satisfy grep.
+- **Verify**: Deliberately wrong inputs/fixtures must fail meaningful assertions; reports and process exit codes agree.
+
+### Error 117: Copied category tests returned 200 for the wrong catalog
+- **Problem**: Cycling check-routes still tested sim-racing category slugs. Empty category pages returned 200, so 36/36 looked healthy.
+- **Fix**: Use the actual cycling categories; verify UI/API category contents and counts.
+- **Prevention**: Bind test fixtures to the site's approved category contract and independently check their meaning.
+- **Verify**: Real categories return expected products; invalid categories/IDs follow the intended empty/404 contract.
+
+### Error 118: Zero reviews did not remove other invented trust claims
+- **Problem**: Homepage retained 30+ brands, 6,000+ tested kilometers, partnerships, test seasons and a precise route story without evidence.
+- **Fix**: Replace unsupported claims with catalog/config facts and an explicitly illustrative elevation graphic.
+- **Prevention**: Review every business, performance, testing and history claim, not only reviewCount.
+- **Verify**: A claim ledger maps visible assertions to actual sources or removes them.
+
+### Error 119: Inferred data looked complete but was factually wrong
+- **Problem**: Category/title heuristics produced nylon bags labelled Aluminum Alloy, maintenance tools labelled liquid, and ambiguous brand-name category matches.
+- **Fix**: SITE-016 presentation suppresses unsupported fields; v11 requires source-backed data and records raw-data correction as separate work.
+- **Prevention**: Unknown is preferable to fabricated precision. Preserve source price/stock and distinguish store pricing rules; never change facts merely to meet quotas.
+- **Verify**: Compare representative products and high-ambiguity fields against raw source evidence. Structural audit PASS is not factual certification.
+
+### Error 120: Selected quantity and checkout totals were not preserved end to end
+- **Problem**: Selecting three units added one; clearing the cart could also invalidate the completion summary.
+- **Fix**: Pass quantity into the store and capture the checkout summary before clearing items.
+- **Prevention**: Test concrete variant/quantity/amount invariants through the entire journey, including refresh and completion.
+- **Verify**: Quantity 1/3, same/different variants, decrement/remove, persistence and retained totals.
+
+### Error 121: Responsive classes hid intrinsic-size and overflow failures
+- **Problem**: Lane names collided with counts, 18 thumbnails shrank into strips, and a 320px FAQ was widened by its topic navigation.
+- **Fix**: Rework mobile tracks, use fixed non-shrinking scrollable thumbnails and min-width:0 on the relevant Grid children.
+- **Prevention**: Test long real content and short/narrow screens, not only class presence or the homepage.
+- **Verify**: Browser bounding boxes, scrollWidth, thumb sizes, dock clearance and actual touch behavior.
+
+### Error 122: Shared color tokens were applied to incompatible surfaces
+- **Problem**: Light-theme secondary text and button text were reused on dark Cookie/Toast/cart surfaces; small accent text also missed contrast.
+- **Fix**: Use semantic foregrounds per surface and existing darker accent shades for text/controls.
+- **Prevention**: Inspect normal, hover, focus and selected states on each surface; preserve brand identity through role-based tokens.
+- **Verify**: Actual computed contrast plus keyboard-visible focus and screenshots.
+
+### Error 123: Visible controls lacked semantic and keyboard completeness
+- **Problem**: Buttons nested in links, unlabeled thumbnails/quantity controls, disconnected labels, and a cart without Escape/focus management.
+- **Fix**: Separate interactions; add labels, state semantics, live regions, focus entry/trap/restore and inert background.
+- **Prevention**: Accessibility belongs in the component contract before visual replication.
+- **Verify**: Keyboard journey and appropriate automated accessibility checks; automated zero violations is not a blanket certification.
+
+### Error 124: Reduced-motion shortened animation but left content invisible
+- **Problem**: CSS duration overrides did not remove Framer Motion's SSR opacity:0 from offscreen reveal content.
+- **Fix**: Add JS reduced-motion handling and an explicit CSS visibility/transform fallback.
+- **Prevention**: Verify complete static content, not merely the presence of prefers-reduced-motion or absence of running animations.
+- **Verify**: Reduced-motion page has all reveal content visible, including sections never scrolled into view.
+
+### Error 125: Streaming/404 assumptions were copied across framework versions
+- **Problem**: Earlier SITE-016 handoff records loading/Suspense behavior producing soft 404 or missing initial H1; dev and production behaved differently.
+- **Fix**: Preserve the verified static H1 fallback and redirect('/404') workaround for this site.
+- **Prevention**: Read installed-version docs and test negative routes in production; do not turn one version-specific workaround into a universal rule.
+- **Verify**: Final HTTP status, redirect chain, noindex, initial HTML and hydrated heading count.
+
+### Error 126: Global process killing and arbitrary sleeps became routine operations
+- **Problem**: Older prompts killed all node.exe, cleared caches by default and guessed readiness from product counts or fixed waits.
+- **Fix**: v11 uses site-owned PID/command-line identification, bounded readiness checks and cause-driven cache handling.
+- **Prevention**: Keep commands scoped to the intended workdir, port and process. Service existence must be checked again in a new session.
+- **Verify**: Correct process owns the target port and the actual page/interaction is ready; unrelated services are untouched.
+
+### Error 127: Browser harness behavior caused false timeouts and rework
+- **Problem**: Optional robots meta reads waited a default 30 seconds on public pages; axe required explicit newContext; browser installation was attempted before fully using available tooling.
+- **Fix**: Read optional elements without a waiting locator, create explicit contexts, and verify available browser/tool versions first.
+- **Prevention**: Treat the harness as maintained software with bounded waits and reproducible dependencies.
+- **Verify**: Missing optional metadata returns immediately; required failures still fail; tool/setup problems are reported as blocked rather than application failures.
+
+### Error 128: Screenshot readiness and eager loading were conflated with product visibility
+- **Problem**: Full-page captures taken before reveals/images completed showed blank sections; old guidance prescribed eager loading for every card.
+- **Fix**: Scroll/capture deliberately, await image decode and fonts; prioritize only relevant first-screen images and keep other images lazy.
+- **Prevention**: Separate loading, layer visibility, animation state and screenshot readiness; use a resource budget rather than blanket eager.
+- **Verify**: Cached and uncached images remain visible; complete screenshots contain all intended content without excessive eager requests.
+
+### Error 129: Temporary evidence and root Git status gave false persistence confidence
+- **Problem**: Browser scripts used Temp and a fixed local executable; old render tools disappeared. Root gitignore excludes sites while some sites use independent repos.
+- **Fix**: Document exact provenance and storage boundaries; persistent QA/version-protection work is a v11 P0 follow-up.
+- **Prevention**: Inspect each site's real Git root/ignore/backup and store reproducible tools/evidence with source identifiers.
+- **Verify**: A fresh session can locate or restore the toolchain and the exact tested source; clean root status alone is not accepted.
+
+### Error 130: Factory ledgers and summary counters diverged from reality
+- **Problem**: Four factory JSON ledgers stopped at 014, nextAvailablePort was 3215, some ports conflicted, and maximum Error ID 112 was reported as 112 records although only 66 headers existed.
+- **Fix**: v11 records the observed differences and requires provenance-aware reconciliation before automated allocation.
+- **Prevention**: Normalize site identity and derive aggregates; count actual objects/records, not textual IDs or maximum numbering.
+- **Verify**: Dry-run and repeated reconciliation detect missing 015/016 and prevent collisions without inventing phase times or PASS results.
+
+### Error 131: Historical standards and whole-site copying propagated obsolete rules
+- **Problem**: Documents simultaneously required invented-looking reviews, inferred specs, fixed layouts, old dependencies and contradictory approval/deployment behavior.
+- **Fix**: Make BUILD-STANDARDS v11 authoritative, archive v1, introduce stable handoff/prompt entries and mark conflicting historical documents.
+- **Prevention**: Reuse a versioned technical foundation with site-specific configuration; validate inherited scripts and examples before reuse.
+- **Verify**: New-site smoke contains no original brand/category/company/port residue and respects the chosen lockfile/API version.
+
+### Error 132: Construction completion was reported as business readiness
+- **Problem**: READY_FOR_DEPLOY and a card form were treated as proof of operational payment/auth/mail; deleting preview wording obscured capability rather than integrating services.
+- **Fix**: v11 separates construction, frontend verification, service integration, launch readiness and live deployment; SITE-016 completion messages no longer claim email delivery.
+- **Prevention**: Record actual service mode and require service-result evidence for real-world confirmations. Policy length, payment logos and local UI success do not establish operational capability.
+- **Verify**: Reported status and customer-facing actions match real integration; historical frontend PASS is never relabeled as live service proof.
+
+### Error 133: Hand-built sites bypassed the state machine, leaving no build-state.json
+- **Problem**: SITE-015/016 were built by hand (not via factory-scheduler), so no per-site build-state.json existed; watchdog stateConsistency flagged them BLOCKING even after ledger backfill.
+- **Fix**: reconcile-ledgers.mjs generates an imported completed state (currentPhase READY_FOR_DEPLOY, all phases completed) stamped with migration time and an importedBy marker — never fabricated historical phase timestamps.
+- **Prevention**: Route every new site through the scheduler, or require an import path that writes a truthful build-state.json; mark imported provenance so downstream knows it was not machine-built.
+- **Verify**: watchdog --status reports stateConsistency PASS across all 16 sites; re-run reconcile dry-run shows zero drift.
+
+### Error 134: QA toolchain hard-coded Temp paths and a fixed Chrome executable
+- **Problem**: Browser scripts lived under Temp\opencode and launched a hard-coded C:\Users\...\chrome.exe; a fresh session or machine could not reproduce audits.
+- **Fix**: Migrated to qa/browser-audit/ with a shared browser.cjs that auto-detects the newest Playwright Chromium (BROWSER_EXECUTABLE override) and env-parameterized AUDIT_URL/AUDIT_PRODUCT_ID/AUDIT_BRAND_FONT/etc.
+- **Prevention**: Persist QA tooling in the repo; resolve external binaries by discovery or env, never absolute user paths.
+- **Verify**: npm run smoke against a running site returns 200s with zero console errors on a clean checkout after npm install.
+
+### Error 135: Next.js version drift between template and shipped sites
+- **Problem**: sop/site-template targeted Next ^15 with "lint": "next lint" (removed in Next 16) while SITE-016 shipped Next 16.3.1; copying the template propagates a broken baseline.
+- **Fix**: Added versioned baseline sop/site-template/templates/nextjs-16/ with exact pinned versions (no caret) and SITE_SLUG/PORT placeholders; provenance recorded in BASELINE.md. Old template left untouched.
+- **Prevention**: Never edit a released baseline in place; bump to nextjs-17/ etc., pin exact versions, and verify a fresh scaffold builds green before marking current.
+- **Verify**: A new scaffold from nextjs-16 installs and builds green; lint uses eslint . not next lint.
+
+### Error 136: Acceptance criteria hard-coded per category instead of derived from site config
+- **Problem**: Audit scripts embedded fixed category counts and product slugs, so each new site needed bespoke checks and drifted from its own config.
+- **Fix**: services/acceptance-contract/validate.mjs parses the site's config/site.ts to derive categories/domain, then asserts routes, /api categories+products, per-category counts, and a 404 probe — parameterized, not hard-coded.
+- **Prevention**: Drive acceptance from the site's declared config; keep per-category numbers as data, not code.
+- **Verify**: validate.mjs against SITE-016 passes 28/28 and emits a JSON report; pointing it at another site derives that site's expectations.

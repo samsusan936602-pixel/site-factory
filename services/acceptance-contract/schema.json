@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://site-factory.local/schemas/acceptance-contract.json",
+  "title": "Site Acceptance Contract",
+  "description": "Per-site expectations for the acceptance gate. Derived from site config so it is parameterized, not hard-coded per category.",
+  "type": "object",
+  "required": ["siteId", "category", "baseUrl", "domain", "routes", "api", "catalog"],
+  "properties": {
+    "siteId": { "type": "string", "pattern": "^SITE-[0-9]{3}$" },
+    "category": { "type": "string", "minLength": 1 },
+    "baseUrl": { "type": "string", "pattern": "^https?://" },
+    "domain": { "type": "string", "minLength": 1 },
+    "brandFont": { "type": "string" },
+    "routes": {
+      "type": "object",
+      "required": ["required", "policy"],
+      "properties": {
+        "required": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "policy": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "api": {
+      "type": "object",
+      "required": ["products", "categories"],
+      "properties": {
+        "products": { "type": "string" },
+        "categories": { "type": "string" },
+        "product404Probe": { "type": "string" }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "required": ["categoryCount", "productsPerCategory", "totalProducts"],
+      "properties": {
+        "categoryCount": { "type": "integer", "minimum": 1 },
+        "productsPerCategory": { "type": "integer", "minimum": 1 },
+        "totalProducts": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "a11y": {
+      "type": "object",
+      "properties": {
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "maxViolations": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

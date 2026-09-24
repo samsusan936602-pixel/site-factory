@@ -1,446 +1,224 @@
-# Site Factory — 网站建设标准与审核规则
+# Site Factory — 当前建设与验收标准 v11
 
-> 本文档基于 SITE-002 "Brew & Leaf" 建站全过程总结。所有后续站点建设**必须**满足以下最低要求。
+> 2026-09-23；适用于后续工厂建设与明确指定的旧站维护。SITE-001～016 已由用户确认建设完成。历史 v1 已归档为 `BUILD-STANDARDS-v1-ARCHIVE.md`。
+> 本文件规定当前工作方法；不是宣称现有 scheduler、模板或历史站点已经自动实现全部门槛。工厂改造进度见 `FACTORY-RETROSPECTIVE-v11.md`。
 
----
+## 1. 规则优先级与工作边界
 
-## 一、建站流程 (8阶段)
+1. 当前运行环境的系统/开发者要求、适用 AGENTS.md、用户本轮明确需求。
+2. 本文件，以及该站已确认的品牌/业务/数据约束。
+3. 当前工厂/站点交接中的实测记录；代码与运行结果用于核实事实。
+4. 历史交接、旧提示词与 Error Log 仅作溯源，冲突条款不再执行。
 
-### 阶段0: 方案先行 (PRE-PLANNING) — 必须！
+新站先确定品类、品牌、交付模式、受众、目录范围、资源、端口和验收范围。较大设计变化先交付可评审方案；已明确的小任务按范围实施。站点内容默认英文、美国市场，具体业务覆盖按本站配置。
 
-**在写任何代码之前，先完成完整的网站方案分析文档 `SITE-PLAN.md`。**
+不把功能模型或页面样式强加给所有站点：016 的 Slate/Sand/Orange、Syne/Archivo、6/10px 圆角及五签名是该站合同，不是工厂通用皮肤。
 
-方案文档必须包含以下内容:
+## 2. 完成状态：分别说明
 
-1. **品牌定位**
-   - 品牌名称、域名
-   - 目标受众（年龄/性别/收入/购买习惯）
-   - 品牌调性关键词（3-5个形容词）
-   - 竞品参考（2-3个参考站点）
+| 维度 | 含义 | 需要的证据 |
+|---|---|---|
+| 建设完成 | 已完成约定范围的页面/功能实现 | 用户范围、代码、交接 |
+| 前端验收通过 | 指定版本、指定矩阵通过 | 构建、HTTP、浏览器、数据、视觉证据 |
+| 服务已接入 | 支付/认证/订单/邮件等分别工作 | 对应服务调用、回调、持久化与错误处理证据 |
+| 上线就绪 | 业务资料、目录、政策、运行配置和服务满足目标 | 部署前清单与阻塞清零 |
+| 已上线 | 明确环境已部署并验证 | 部署记录、域名、运行检查、回滚方案 |
 
-2. **分类定义**
-   - 4-7个产品分类，每个分类: slug / name / description / 目标产品数(≥20)
-   - 分类逻辑说明（为什么这样分）
+这是报告语义，不是已迁移的机器枚举。旧 `READY_FOR_DEPLOY` 不能直接证明后面三个维度；当前 JSON/schema 的变更须同时适配读取器与迁移验证。
 
-3. **产品抓取计划**
-   - 速卖通(40%) / 亚马逊(30%) / Shopify(30%) 来源分配
-   - 每个分类的搜索关键词
-   - 每个分类目标数量
-   - 图片验证方案（确保图片与产品对应）
+每个服务记录 `unknown / not_configured / mock / local / sandbox / live / not_applicable` 中适用状态。每项验证记录 `not_run / passed / failed / blocked`；空检查集不算 passed。
 
-4. **设计系统**
-   - auto-design引擎配色方案选择（含fallback）
-   - 字体选择（display + body，与品牌调性匹配）
-   - 品牌风格关键词（如: 温暖大地/工业金属/极简纸质/自然清新）
+## 3. 工作门槛与产物
 
-5. **首页8区段内容规划**
-   - 每个区段的具体文案（去AI化）
-   - 每个区段的图标选择（lucide-react图标名）
-   - 每个区段的图片来源（Unsplash关键词或产品图）
-   - 评价内容（具体产品名+具体体验+具体地点）
+| 阶段 | 主要工作 | 退出条件/产物 |
+|---|---|---|
+| G0 接手与范围 | 读取当前规范、目录、状态、版本、端口、用户改动、版本保护 | 明确范围、冲突清单、本站身份与恢复点 |
+| G1 数据可行性 | 少量代表性商品、来源、分类和图像验证 | 有来源的样本和缺口记录，可扩展的数据契约 |
+| G2 技术与设计样板 | 字体/颜色实际应用，真实商品首页、列表、详情、数量/购物车/结账一条链路 | 桌面+手机截图与可执行行为 smoke；再扩展全站 |
+| G3 规模化实现 | 幂等导入、图片本地化、完整页面、共享业务配置 | 每批代码检查通过，内容有依据 |
+| G4 增量回归 | 根据影响范围验证状态、键盘、响应式、SEO 与数据 | 发现的问题修复并验证；保留具体失败证据 |
+| G5 生产候选 | build → start → HTTP/DOM/交互/资源验证 | 同一源码版本的完整验收结果 |
+| G6 交接 | 当前结果、模式、待办、运行/回滚、状态同步 | 文档、证据和状态可复现；下一步明确 |
 
-6. **功能清单**
-   - 必须实现的功能
-   - 可选功能
-   - 不实现的功能（明确排除）
+下载和独立检查可在资源允许时并行。共享根布局、全局 CSS、购物车 store 和生成数据由一个整合负责人控制。Agent 是职责模型；委派遵循用户与运行环境授权，不强制六个 Agent 全部启动。
 
-7. **质量检查**
-   - 对照BUILD-STANDARDS.md检查清单逐项确认
+## 4. 数据与事实
 
-**审核规则:**
-- [ ] SITE-PLAN.md 文件已创建
-- [ ] 品牌名称已确定（非占位符）
-- [ ] 4-7个分类已定义，每个有目标产品数
-- [ ] 产品抓取来源已分配（速卖通/亚马逊/Shopify）
-- [ ] 首页8区段内容已写具体文案
-- [ ] 评价内容包含具体产品名和地点
-- [ ] 设计系统已选择配色和字体
-- [ ] **方案文档经用户确认后才开始写代码**
+### 4.1 来源与单一业务入口
 
-### 阶段1: 分类定义 (PLANNING)
-**必须在抓取产品之前完成分类定义。**
+- 定义稳定商品 ID、分类 slug、价格/币种、真实变体及库存状态、图像归属。
+- 首页/精选显式配置的商品 ID 必须存在于当前目录，图片索引有效；生成目录后检查这些引用，避免详情正常而首页崩溃。
+- 记录源 URL、源商品/变体 ID、抓取时间、原始快照、字段证据、转换版本；内部 provenance 不等于公开 UI 字段。
+- UI/API/SEO 从同一个业务入口读取；如有 Factory 审查快照，明确它是派生输出，不能成为第二套可独立编辑的商品源。
+- 跨站目录结构不同要通过 adapter 识别。例如 SITE-003 的业务入口是 `lib/data/index.ts`，不能只数 products.ts。
 
-1. 根据产品类别定义4-7个分类
-2. 每个分类必须有: id, slug, name, description
-3. 分类写入 `config/site.ts`
-4. 导航链接基于分类生成
+### 4.2 允许与禁止
 
-**审核规则:**
-- [ ] 分类数量 4-7个
-- [ ] 每个分类有描述
-- [ ] 导航栏包含分类链接
-- [ ] Shop页面有分类筛选pills
+- 允许清理 HTML、解码实体、规范单位格式、合并重复空白、在不改变事实的前提下改写语句。
+- 材质、尺寸、适配、容量、产地、认证、评价、库存等不能从类别标签或标题猜成事实。
+- 缺失字段内部记录 unknown；UI 可省略或引导确认。不得为字段齐全写入 Aluminum Alloy、Universal、One Size 等无依据值。
+- `sourcePrice` 与店铺实际定价分开记录；任何加价/换汇规则要明确来源与规则，不能称为源站原价。
+- 不为数量、价格门槛、折扣标签或“零售空”审计修改源价格、compareAtPrice、变体可用性。
+- 型号/尺寸/颜色是变体时保持真实组合；不得通过随意拆变体或重分配图片虚增产品量。
+- 未有真实评价记录时不展示评分、评价数或 Top Rated；外部评价应准确标明来源，不冒充本站购买。
+- 内部生成的 SKU 应与品牌源 SKU 区分并保持稳定映射。
 
-### 阶段2: 设计系统 (DESIGN_GENERATING)
-**必须使用 auto-design 引擎生成独立品牌风格。**
+### 4.3 数量与分类
 
-1. 调用 `auto-design/engine.mjs` 生成色彩token + 字体
-2. globals.css 使用 `@theme inline` 模式
-3. 20+ 命名CSS class (metal-text/btn-brand/card-brand等)
-4. 字体使用 `next/font/google` variable模式 (不用CDN link)
+默认规划 4～7 类、总量至少 80、每类目标至少 20，具体范围由本站方案确定。数量不足时：继续寻找合适来源、缩小/调整已确认分类方案或明确缺口；不混入无关商品凑数。
 
-**审核规则:**
-- [ ] globals.css 包含 `@theme inline`
-- [ ] 包含20+命名class: metal-text, btn-brand, card-brand, divider-brand, glow-cta, skeleton-shimmer, link-underline, noise-overlay, glass, glass-dark, input-brand, section-elevated, prose-legal
-- [ ] 字体通过 next/font/google 加载 (不用CDN `<link>`)
-- [ ] 包含 `prefers-reduced-motion` 媒体查询
-- [ ] 包含 `@keyframes` 动画定义
-- [ ] 包含 `.line-clamp-1` 和 `.line-clamp-2`
+数量按规范化业务数组的唯一产品 ID 计算，分别记录变体数、图片引用数、唯一文件数。不要统计 TS 文本里所有 `"id"`。
 
-### 阶段3: 产品抓取与分类 (PRODUCT_SOURCING)
-**产品抓取后必须按分类导入，不能全部归为"external"。**
+分类审核结合用途、正文、图像和原始分类；品牌名含 Lock、标题含 stud 或其他同形词，不足以判定商品类别。高歧义/高风险样本人工复核并记录例外。
 
-1. **先定义分类，再按分类去速卖通/亚马逊抓取产品**
-2. 每个分类至少20个产品
-3. 网站产品总数 ≥ 80
-4. **产品图片必须与产品标题/描述对应** — 抓取时验证图片URL来自同一产品页面，不用通用图片或错位图片
-5. **图片来源**: 速卖通(AliExpress)和亚马逊(Amazon)为主，Shopify /products.json 为辅
-6. 产品数据写入 `lib/data/products.ts` 和 `lib/data/external-products.ts`
-7. 导出 `allProducts` 合并数组
+### 4.4 可复现数据管道
 
-**审核规则:**
-- [ ] 每个分类至少20个产品
-- [ ] 网站产品总数 ≥ 80
-- [ ] 没有产品的分类不存在
-- [ ] categorySlug 与 config/site.ts 中的 slug 一致
-- [ ] 每个产品有: id, title, price, images, categorySlug, rating, variants
-- [ ] 产品图片URL来自同一产品页面 (图片与产品标题对应)
-- [ ] 无"空标题产品"或"标题=Standard"的产品
-- [ ] 产品图片可访问 (HTTP 200验证)
-
-### 阶段4: 构建 (BUILDING)
-**模板必须包含以下完整结构。**
-
-#### 4.1 layout.tsx
-- `next/font/google` variable模式 (display + body字体)
-- `ToastProvider` 包裹
-- `CookieBanner` 组件
-- `Header` + `Footer` + `CartDrawer`
-- `<main className="flex-1 pt-16">` (固定导航padding)
-- `metadata` 导出 (title, description, openGraph)
-
-#### 4.2 globals.css
-- `@import "tailwindcss"`
-- `:root` 色彩token (15+变量)
-- `@theme inline` Tailwind映射
-- 5+ `@keyframes` (shimmer, float, glow, slideUp, fadeIn)
-- 20+ 命名class
-- 滚动条样式
-- `prefers-reduced-motion` 支持
-
-#### 4.3 config/site.ts
-- `siteConfig` (name, tagline, description, url, email, phone, address, shipping, legal)
-- `categories` 数组 (4-7个分类)
-- `navLinks` 数组 (分类链接 + Shop All + About)
-
-#### 4.4 组件清单 (必须存在)
-
-| 组件 | 路径 | 要求 |
-|------|------|------|
-| Header | `components/layout/Header.tsx` | 公告栏 + 导航(分类链接) + 搜索/用户/购物车 + AnimatePresence移动菜单 |
-| Footer | `components/layout/Footer.tsx` | Newsletter + 5列 + 真实SVG支付图标(6种) + 联系信息(MapPin/Phone/Mail图标) |
-| CookieBanner | `components/layout/CookieBanner.tsx` | localStorage consent + framer-motion动画 |
-| ProductCard | `components/product/ProductCard.tsx` | hover换图 + quick-add overlay + badge + 评分 + 划线价 + Toast通知 + h-full |
-| CartDrawer | `components/cart/CartDrawer.tsx` | 居中弹窗 + 弹簧动画 + 空状态 + 数量调整 + Remove按钮 + Continue Shopping |
-| RevealOnScroll | `components/animations/RevealOnScroll.tsx` | framer-motion whileInView (不用IntersectionObserver) |
-| MagneticButton | `components/animations/MagneticButton.tsx` | 磁吸hover效果 |
-| Toast | `components/ui/Toast.tsx` | ToastProvider + useToast hook + AnimatePresence |
-| Button | `components/ui/button.tsx` | 5变体(primary/secondary/outline/ghost/danger) + 4尺寸 + btn-brand sweep动画 |
-| Reveal | `components/Reveal.tsx` | 兼容shim → re-export RevealOnScroll as Reveal |
-
-#### 4.5 页面清单 (必须存在)
-
-| 页面 | 路径 | 要求 |
-|------|------|------|
-| 首页 | `app/page.tsx` | 8区段 (见阶段5) |
-| 商店 | `app/shop/page.tsx` | Suspense + useSearchParams + 分类过滤 + 排序 + pills |
-| 产品详情 | `app/product/[id]/page.tsx` | 产品图片gallery + 变体选择 + 加入购物车 + 评价 |
-| 购物车 | `app/cart/page.tsx` | 购物车列表 + 数量调整 + 结账按钮 |
-| 结账 | `app/checkout/page.tsx` | 表单 + 订单摘要 |
-| 关于 | `app/about/page.tsx` | 品牌故事 |
-| 隐私 | `app/privacy/page.tsx` | 隐私政策 |
-| 退款 | `app/refund/page.tsx` | 退款政策 |
-| 条款 | `app/terms/page.tsx` | 服务条款 |
-| 退货 | `app/returns/page.tsx` | 退货政策 |
-| API产品 | `app/api/products/route.ts` | GET 支持 id/sort/category/limit 参数 |
-| API分类 | `app/api/categories/route.ts` | GET 返回分类列表 |
-
-#### 4.6 配置文件 (必须存在)
-- `tsconfig.json` — paths: `{ "@/*": ["./*"] }` (不是 `./src/*`)
-- `next.config.ts` — 不含 `output: 'export'`
-- `postcss.config.mjs` — `@tailwindcss/postcss` 插件
-- `package.json` — 依赖: next, react, react-dom, zustand, framer-motion, lucide-react, class-variance-authority, clsx, tailwind-merge
-
-### 阶段5: 首页区段 (8个必须)
-
-| # | 区段 | 必须包含 |
-|---|------|----------|
-| 1 | Hero | 标题 + 副标题 + CTA按钮 + 真实图片(Unsplash或产品图) + 滚动指示器 |
-| 2 | Trust Bar | 4个信任信号 (Free Shipping / Secure / Returns / Rating) + 图标 |
-| 3 | Category Tiles | 4个分类卡片 + 图片 + 图标 + 描述 + hover效果 |
-| 4 | Featured Products | 4个产品卡片 (不是8个) + skeleton加载 + "View All"链接 |
-| 5 | Brew Guides / Educational | 3篇指南/文章 + 阅读时间 + 图片 + hover效果 |
-| 6 | Origins / Brand Proof | 3个产地/工坊/认证 + 图标 + 描述 |
-| 7 | Brand Story | 标题 + 正文(2段具体内容) + 真实图片 + "Read More"按钮 |
-| 8 | Reviews | 3条评价 + 星级 + 具体产品名 + 用户位置 |
-
-**审核规则:**
-- [ ] 8个区段全部存在
-- [ ] Hero有真实图片 (不是文字占位)
-- [ ] Featured Products最多4个 (不是8个)
-- [ ] Reviews有具体产品名和用户位置
-- [ ] Brand Story有真实图片
-- [ ] Category Tiles有真实图片
-- [ ] 所有section使用RevealOnScroll动画
-- [ ] 无AI味文案 (不用"Discover something special"等通用语句)
-
-### 阶段6: 自审 (SELF_REVIEW)
-**5个Agent必须全部运行。**
-
-| Agent | 类型 | 检查项 |
-|-------|------|--------|
-| reality-probe | 阻塞 | 依赖/构建/数据/前端接线/枚举一致性 |
-| state-lint | 阻塞 | 阶段顺序/UTF-8/产物存在/心跳 |
-| design-reviewer | 非阻塞 | WCAG对比度/字体/间距/组件/动画 |
-| content-writer | 非阻塞 | 描述长度/JSON-LD/SEO标题 |
-| seo-optimizer | 非阻塞 | Meta标签/图片alt/URL/内链/sitemap |
-
-### 阶段7: 部署准备 (READY_FOR_DEPLOY)
-**不自动部署，等待用户提供资料。**
-
-用户需提供:
-1. 公司资料 (名称/地址/电话/邮箱)
-2. AWS凭证 (Access Key / Secret Key / Region)
-3. 域名
-4. 支付密钥 (Stripe / PayPal)
-
-部署流程:
-```
-validate.mjs → deploy.mjs → Git push → AWS Amplify Console
+```text
+原始快照 → 规范化 → 分类/字段依据校验 → 图像归属与下载 → 质量检查 → 派生输出
 ```
 
----
+- 原始快照保留；生成器可重跑、可断点恢复、输出确定。
+- 产品 TS 使用 `JSON.stringify` 生成；不要串联十几个脚本就地修补最终文件。
+- 保存拒绝原因与未知字段，不靠模糊关键词自动删除或重写重要信息。
+- 下载按来源限制并发，遵守 Retry-After、超时、指数退避和重试上限；403/持续 429 转为来源不可用或换合适来源，避免无效循环。
 
-## 二、支付图标标准
+## 5. 图片、字体与性能
 
-**必须使用独立React SVG组件，不用dangerouslySetInnerHTML。**
+### 图片
 
-6种支付方式:
-1. **Visa** — 白底 + #1434CB品牌色 + 完整字母路径
-2. **Mastercard** — 白底 + 双圆重叠 (#EB001B + #F79E1B)
-3. **AMEX** — #1F72CD蓝底 + AMEX文字
-4. **Discover** — 白底 + #FF6000橙色圆圈
-5. **PayPal** — 白底 + 双P路径 (#003087 + #009CDE)
-6. **Apple Pay** — 黑底 + Apple logo + Pay文字
+- 新站商品图默认本地 `/products/`；旧站迁移按其契约和路径计划处理，不能将旧远程图记录当作本地化完成。
+- 每张图片绑定其商品/变体来源。去重不能靠给商品随意换图；同一父产品的变体关系应正确建模。
+- 验证文件存在、HTTP 状态、MIME/文件签名、实际 decode、尺寸与归属。HTTP 200 返回 HTML 不算图片成功。
+- 已有文件只在完整性验证通过后作为下载缓存命中；失败输出不要冒充断点完成。
+- Hero、精选和类别陈列从明确选择的真实商品取图，不默认使用数组第一件垫圈/替换件。
+- 产品展示通常 contain；氛围/局部细节可 crop，但不得掩盖产品信息或造成身份误导。
+- 使用 next/image 或经验证的等效方案，预留尺寸；只为首屏/LCP 有选择地设置优先级，其余 lazy。
+- skeleton 不遮住已加载图片；验证缓存加载、失败、换图和触屏状态。
 
----
+### 字体与 token
 
-## 三、Shop页面标准
+- 本地提供字体资源，next/font 变量实际接到 CSS/Tailwind family；避免注册变量后仍渲染系统字体。
+- 检查 computed font、字体加载；有条件时核对实际使用字形。不能只 grep import。
+- 两个主要字体家族通常足够；已有品牌已确认的 Inter/Serif 等可继续使用，不做脱离品牌的字体黑名单。
+- 色彩使用站点 token，定义浅色/深色语义；不要把浅色正文色直接复用到深色 Toast/Cookie/抽屉。
+- 动效预算、图片 sizes、首屏 JS 和加载优先级一起考虑。性能指标记录实测环境；LCP/CLS/INP 的目标不等于实际结果。
 
-1. **Suspense包裹** — `useSearchParams` 必须在 `<Suspense>` 内
-2. **分类过滤** — URL `?cat=slug` 参数 + pills筛选
-3. **排序** — Featured / Price Low-High / Price High-Low / Top Rated
-4. **面包屑** — Home / 分类名
-5. **产品网格** — `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8`
-6. **空状态** — "No products found" + "View All Products"按钮
-7. **产品计数** — 显示当前分类产品数量
+## 6. 设计验收
 
----
+- SITE-PLAN 解释目标受众、核心购买任务、选品依据、首屏布局、移动回退、区段作用、字体/配色和至少两个品牌识别元素。
+- 与相近已建站比较首屏构图、商品叙事、导航、卡片、区段节奏、影像、动效；写明至少三个有理由的区别，不编造“差异度 60%”。
+- 允许复用经验证的购买交互和基础组件；不为耗尽“轮换池”强行增加 3D、视频或不熟悉导航。
+- 区段数由信息任务决定；无事实支撑的评价/故事/认证模块应省略或换成有依据的内容。
+- 禁止默认四列等分的模板堆叠；产品目录优先清晰可比较，品牌页面需要有主次和节奏。
+- Hero 在 1366×768 小笔记本中显示主要 CTA；手机检验实际字体下的换行、图片和操作，不只看大桌面稿。
+- 标题、正文、功能文字各有清晰层级；正文行长控制，辅助文字仍须可读。
+- UI 圆角形成站内体系；曲线默认 `cubic-bezier(0.32, 0.72, 0, 1)`。现有站点的具体限制优先。
+- 动效服务于层级、状态变化和反馈；错峰延迟设上限，不能让目录后面的产品数秒后才出现。
+- 品牌差异通过最终截图和操作体现，不通过类名、命名 class 数量、卡片嵌套层数评分。
 
-## 四、购物车标准
+## 7. 购买链路、服务与业务内容
 
-1. **居中弹窗** — 不用右侧滑出
-2. **弹簧动画** — `type: "spring", damping: 25, stiffness: 300`
-3. **遮罩层** — `bg-black/70 backdrop-blur-sm`
-4. **空状态** — ShoppingBag图标 + "Your cart is empty" + "Start Shopping"按钮
-5. **数量调整** — +/- 按钮 + 数量显示
-6. **Remove按钮** — Trash2图标 + hover变红
-7. **Footer** — Subtotal + "Shipping calculated at checkout" + Checkout按钮 + Continue Shopping
-8. **max-w-lg** — 最大宽度居中
+### 购买交互
 
----
+- 列表/搜索：0、1、多结果；分类、组合查询、排序、清除、加载更多/分页、后退、URL 状态。
+- 产品：长标题、多图、单/多变体、首个变体售空、全售空、价格变化、数量 1 与 3。
+- 快捷加购选择真实可售变体；多变体按明确 UI 策略选择，不能悄悄加错规格。
+- 购物车：数量和金额正确、同变体合并、不同变体区分、删除、刷新持久化、空状态。
+- 抽屉形态由品牌决定；实现焦点进入/圈定/恢复、Esc、背景隔离、合理滚动和短屏可见操作。
+- 结账：可见 label、错误关联、autocomplete、返回步骤保值、配送/优惠/税费依据、提交反馈和摘要完整性。
 
-## 五、文案标准 (去AI化)
+### 服务真实性
 
-### 禁止使用
-- "Discover something special"
-- "Quality craftsmanship meets modern design"
-- "Curated collection"
-- "2,000+ happy customers"
-- "Premium quality at a fair price"
-- 通用形容词: premium, curated, handcrafted (无具体证据时)
+- UI/演示/本地确认可以交付，但文案与报告必须准确反映服务模式。
+- 没有支付/订单服务结果就不能声称已扣款、真实订单已受理；没有发送服务就不能声称邮件已发送。
+- 真实交易使用服务端权威重算、供应商集成与可验证回调；前端余额和输入校验不等于支付处理。
+- 不将卡号/CVC 放入购物车持久化、交接文档或测试日志。测试记录不包含真实支付或认证秘密。
+- 联系/订阅/账户等入口具有实际可解释行为；纯占位链接不包装成完整功能。
+- Cookie 控件与实际存储/跟踪用途一致；支付品牌标识不自动代表供应商已接入。
 
-### 必须使用
-- 具体数字: "847 verified reviews" (不是"thousands")
-- 具体地点: "Portland, OR" (不是"United States")
-- 具体产品: "Gooseneck Kettle" (不是"our products")
-- 具体体验: "spout control is unreal" (不是"great quality")
-- 品牌故事: "Started in a Portland apartment" (不是"founded with a mission")
-- 产地细节: "Arita porcelain, Tsubame-Sanjo kettles" (不是"sourced from Japan")
+### 业务配置与政策
 
----
+- 联系方式、法定主体、域名、配送费率/范围、退货窗口、售后流程是站点级业务事实。
+- config、页面、FAQ、结账与 JSON-LD 一致；既有用户提供的真实资料不能被模板默认值覆盖。
+- 退货申请窗口、资格条件、处理时间、到账时间分别记录。
+- 默认覆盖隐私、条款、配送、退货、退款、保修、Cookie、无障碍及适用行业/地区说明，具体按实际业务确认。
+- 验收覆盖内容、适用性、一致性、有效链接和真实能力；不是凑够 29/19/11 个条目或包含 PCI/JAMS 字符串。
+- 缺少依据的地址、认证、时效、创始故事不能补造；政策草稿与待确认业务事项在交接中明确。
 
-## 六、图片标准
+## 8. 技术基础与环境
 
-1. **Hero** — 必须有真实图片 (Unsplash或产品图)，不用文字占位
-2. **Category Tiles** — 每个分类卡片有真实图片
-3. **Brand Story** — 有真实场景图片
-4. **产品卡片** — hover换第二张图 (如有)
-5. **Brew Guides** — 每篇指南有图片
-6. **所有img标签** — 必须有 `alt` 属性
-7. **懒加载** — 非首屏图片加 `loading="lazy"`
+- 框架/React/构建工具以本站 package-lock、安装版本及兼容性为准；新底座采用经验证版本，旧站不自动统一升级。
+- 复用基础配置前核对 alias、目录、PostCSS、ESLint、Node、App Router 结构和参数 API；读取已安装 Next 的对应本机文档。
+- 不复制不同版本的 node_modules，不无故删 lockfile，不用强制降级或忽略依赖冲突掩盖安装问题。
+- 使用 API 的站点不套静态 output:export。Server Components 处理合适的内容/数据，客户端边界保持局部。
+- Tailwind v4 明确源码扫描范围，排除构建、依赖、二进制与证据目录；新增目录精确加入。
+- 在 Next 16 dev 下验证实际 origin 的脚本/HMR访问，授权仅限所需开发来源；HTTP 200 不代表 hydration 正常。
+- 单站端口从已对账记录分配并检查实际监听进程；ID 与端口不是统一线性映射。
+- 使用工具 workdir；当前 Windows PowerShell 5.1 不按 Bash/PowerShell 7 的语法假设执行。
+- 复杂脚本写成可维护文件；编辑使用准确上下文，保存 UTF-8，区别控制台乱码与磁盘实际损坏。
+- 进程退出可能随会话发生；服务就绪轮询有截止时间和日志，不能沿用旧 PID 或盲目 sleep。
+- 只结束已确认属于本站的进程；只在明确缓存故障时清理对应缓存。
+- 检查真实 Git 根、忽略规则、独立站仓库和备份。提交/推送/部署按用户明确请求；秘密不进入交接、源码或仓库。
 
----
+## 9. 分层验证与证据
 
-## 七、ERROR-LOG更新
+### 每批代码改动
 
-### Error 13: 产品未按分类导入
-- **Problem**: 60个外部产品全部标记为 categorySlug: 'external'，分类过滤无效
-- **Fix**: 按产品标题关键词重新分配 categorySlug
-- **Prevention**: 抓取后立即按分类导入，不要统一标记为"external"
+运行本站类型检查和现有结构检查，针对改变的行为补验证。SITE-016 固定命令：
 
-### Error 14: useSearchParams未包裹Suspense
-- **Problem**: Next.js构建报错 "useSearchParams() should be wrapped in a suspense boundary"
-- **Fix**: 用 `<Suspense>` 包裹使用 `useSearchParams` 的组件
-- **Prevention**: 任何使用 `useSearchParams` 的页面必须包裹 Suspense
+```powershell
+node node_modules/typescript/bin/tsc --noEmit
+node audit-format.cjs
+```
 
-### Error 15: 支付图标文字错位
-- **Problem**: 使用 `dangerouslySetInnerHTML` 渲染SVG path导致文字错位
-- **Fix**: 改用独立React SVG组件
-- **Prevention**: 不用 `dangerouslySetInnerHTML` 渲染SVG，用JSX组件
+其他站点先读取 scripts/测试约定；不要假定全部站都有 audit-format 或必须同为 153 项。
 
-### Error 16: 产品卡片高度不齐
-- **Problem**: 同排产品卡片高度不一致
-- **Fix**: motion.div 和 Link 添加 `h-full` class
-- **Prevention**: ProductCard 外层容器和Link都加 `h-full`
+### 完整候选版本
 
-### Error 17: 购物车右侧滑出体验差
-- **Problem**: 购物车从右侧滑出，在小屏幕上不好看
-- **Fix**: 改为居中弹窗模式
-- **Prevention**: 购物车使用居中弹窗 (`flex items-center justify-center`)
+| 层 | 必查项 |
+|---|---|
+| 配置/静态 | 类型、适用 lint、依赖/路径、源码语法、生成数据 schema；失败退出码非零 |
+| 数据 | 唯一产品计数、真实分类、可售逻辑、价格/变体规则、证据和图像归属 |
+| HTTP/API | 本站实际路由、合法/非法 ID、真实类别返回内容、排序、搜索与方法语义 |
+| 浏览器行为 | 购买链路、刷新持久化、状态变化、错误与空状态、键盘操作 |
+| 视觉/响应式 | 320/390/768/1366/1440；横向溢出、长文、图库、Dock/遮罩、短屏；实际图片和字体 |
+| 可访问性 | 自动扫描 + 人工键盘检查；正文 4.5:1、大字 3:1、UI 状态 3:1；关键触控目标优先 44px |
+| 减少动效 | CSS 与 JS 同时降级；不允许正文或屏外内容停留 opacity:0 |
+| SEO/生产 | 构建并用生产 server 验证；H1、metadata、canonical/noindex、JSON-LD、sitemap/robots、真实 404 |
+| 服务能力 | 按 declared mode 检查；UI/Mock/local 的结果不计为 live 集成 |
 
-### Error 18: 首页产品卡片过多
-- **Problem**: Featured Products显示8个产品，页面拥挤
-- **Fix**: 减少到4个
-- **Prevention**: 首页Featured Products最多4个
+页面级 Suspense fallback 应保留静态标题/基本内容；组件级 fallback 不额外制造 H1。SITE-016 继续禁止 loading.tsx 并保持现有 redirect('/404')；其他版本按实际流式/404 行为验证，不盲目复制 workaround。
 
-### Error 19: write工具截断长文件
-- **Problem**: 使用write工具写入page.tsx时内容被截断
-- **Fix**: 用Node.js脚本 (append.cjs) 分段写入
-- **Prevention**: 长文件用Node.js脚本写入或分段写入
+测试用例来源于站点契约，但不能只与同一段错误实现相互印证。分类至少同时对照批准方案、业务数据、API 与 UI；准备能触发失败的错误输入。源码字符串审计只作补充。
 
-### Error 20: 首页内容空泛
-- **Problem**: 首页只有Hero+产品+评价，缺少教育内容和品牌故事
-- **Fix**: 增加Category Tiles、Brew Guides、Origins区段
-- **Prevention**: 首页必须有8个区段 (见阶段5)
+### 控制执行成本
 
-### Error 21: 产品图片与产品不对应
-- **Problem**: 抓取的产品图片与产品标题/描述完全对不上，图片显示的是其他商品
-- **Fix**: 抓取时验证图片URL来自同一产品页面，抓取后人工抽检10%产品图片是否匹配
-- **Prevention**: 
-  1. 速卖通/亚马逊抓取时，图片必须来自该产品的详情页（同ASIN/同商品ID）
-  2. 不用通用图片或分类图片替代
-  3. 抓取后运行图片验证脚本：检查图片URL是否包含产品ID
-  4. 抽检：每批次随机抽取10%产品，人工查看图片是否与标题匹配
+- 文案/局部样式：相关页面/组件；共享 CSS/布局/动效：对应跨页、明暗表面和多视口矩阵。
+- 数据/变体/store：数据检查、受影响 API、数量/金额/刷新旅程。
+- 路由、框架、SSR/SEO：生产构建与正/负路由、初始 HTML、metadata 回归。
+- 完整候选通过后，仅因新改动、失败或未解决疑点扩大/重复重型检查。
+- 浏览器等待明确条件；可选节点先读存在性，不耗默认长超时。
+- 全页截图前完成滚动触发和图片 decode；先区分“没加载/没入场”与真实空白缺陷。
 
-### Error 22: 产品数量不足
-- **Problem**: 每个分类只有3-6个产品，网站总计不足80个
-- **Fix**: 每个分类至少抓取20个产品，网站总计≥80个
-- **Prevention**: 抓取前设定每分类目标数量(≥20)，抓取后验证总数≥80
+## 10. 持久化交接与验收契约
 
-### Error 23: 产品来源单一
-- **Problem**: 产品全部来自同一个Shopify站点的/products.json，数据同质化
-- **Fix**: 速卖通和亚马逊为主要抓取来源，Shopify为辅助来源
-- **Prevention**: 抓取策略: 速卖通(40%) + 亚马逊(30%) + Shopify(30%)，多源混合确保多样性
+建议新工具统一使用站点内 `qa/` 保存可复现测试配置，`qa/runs/<runId>/` 或明确持久化位置保存报告/截图；原始数据、依赖和构建产物另行管理。该目录规范需由后续 QA 工程落地，当前 Temp 工具先检查是否存在。
 
----
+每次结果至少记录：siteId、实际工作目录/端口/模式、依赖版本、源码标识（commit 或源码清单哈希）、buildId、命令/退出码、开始结束时间、浏览器版本/视口/状态、证据路径、已通过/失败/未跑/阻塞项。
 
-## 八、建站检查清单 (每站必查)
+旧结果可用于基线比较，不能改日期冒充本轮执行。没有 commit 时如实记录，并通过可复现源码标识和备份定位版本。
 
-### 构建前
-- [ ] 分类已定义 (4-7个)
-- [ ] 产品已按分类导入
-- [ ] **每个分类至少20个产品**
-- [ ] **网站产品总数 ≥ 80**
-- [ ] **产品图片与产品标题对应 (抽检10%)**
-- [ ] **产品来源: 速卖通(40%) + 亚马逊(30%) + Shopify(30%)**
-- [ ] 设计token已生成
-- [ ] globals.css包含@theme inline + 20+命名class
+交接必须包含：当前实现、已确认约束、运行步骤、真实服务状态、数据缺口、最近证据、待办优先级、影响范围与验证要求、恢复点。机器账本从有证据的站点事实对账，采用版本化 schema、原子写入和回滚；不要为了显示“16 completed”杜撰 16 站的验收时间和 PASS。
 
-### 构建后
-- [ ] `npm run build` 通过
-- [ ] 13个路由全部编译成功
-- [ ] 首页8个区段全部存在
-- [ ] Shop页面分类过滤正常
-- [ ] **每个分类点击后有≥20个产品**
-- [ ] **抽检: 随机查看10个产品，图片与标题匹配**
-- [ ] 购物车居中弹窗
-- [ ] 支付图标为真实SVG组件
-- [ ] Header导航包含分类链接
-- [ ] Footer 5列 + 6种支付图标
-- [ ] CookieBanner正常
-- [ ] Toast通知正常
-- [ ] 产品卡片高度对齐
-- [ ] 无AI味文案
+## 11. 候选版本完成清单
 
-### 自审通过
-- [ ] reality-probe: PASS
-- [ ] state-lint: PASS
-- [ ] design-reviewer: PASS或WARN
-- [ ] content-writer: PASS或WARN
-- [ ] seo-optimizer: PASS或WARN
-
----
-
-## 九、反思与改进方向
-
-### 本次建站(SITE-002)问题总结
-
-1. **分类后置**: 先抓取产品再分类，导致60个产品标记为"external"需要重新分类
-   → **改进**: 先定义分类，再按分类抓取
-
-2. **文件截断**: write工具写入长文件时被截断，导致多次修复
-   → **改进**: 长文件用Node.js脚本分段写入
-
-3. **组件残留**: 旧组件文件(Nav/Footer/ProductCard)未清理，与新组件冲突
-   → **改进**: 升级模板时同步删除旧组件
-
-4. **支付图标**: 初版使用dangerouslySetInnerHTML导致文字错位
-   → **改进**: 使用独立React SVG组件
-
-5. **产品拥挤**: 首页8个产品卡片过于拥挤
-   → **改进**: 首页最多4个产品卡片
-
-6. **购物车体验**: 右侧滑出在小屏幕体验差
-   → **改进**: 居中弹窗模式
-
-7. **内容空泛**: 首页只有产品+评价，缺少教育内容和品牌深度
-   → **改进**: 增加Category Tiles、Brew Guides、Origins区段
-
-8. **文案AI味**: 初版文案通用化("Discover something special")
-   → **改进**: 具体化文案(品牌名、地点、产品名、具体数字)
-
-9. **产品图片错位**: 抓取的图片与产品标题完全对不上
-   → **改进**: 速卖通/亚马逊抓取时验证图片来自同一产品页面，抓取后抽检10%
-
-10. **产品数量不足**: 每个分类只有3-6个产品
-   → **改进**: 每个分类≥20个产品，总计≥80个
-
-11. **产品来源单一**: 全部来自同一个Shopify站点
-   → **改进**: 速卖通(40%) + 亚马逊(30%) + Shopify(30%) 多源混合
-
-### 后续改进方向
-- 产品详情页升级到新设计系统
-- 搜索功能实现
-- 用户登录注册
-- 支付集成(Stripe/PayPal)
-- 产品评价系统
-- 移动端导航优化
-- next/image图片优化
-
----
-
-**文档版本**: 1.0
-**生成日期**: 2026-07-21
-**基于站点**: SITE-002 "Brew & Leaf"
-**适用范围**: 所有后续站点建设
+- [ ] 用户范围、品牌方案、交付/服务模式明确。
+- [ ] 目录与商品事实有依据，数量不足或未知字段已真实记录。
+- [ ] 实际字体、图片、层级和关键 CTA 在目标视口可用。
+- [ ] 数量 1/3、多变体/不可售、金额、持久化、结账和错误流程已验证。
+- [ ] 键盘、焦点、对比度与 reduced-motion 内容完整。
+- [ ] 生产构建及本站正/负路由、H1、SEO 通过。
+- [ ] 测试输出、非零失败退出码和实际结论一致；不使用空检查集冒充全绿。
+- [ ] 源码保护、报告、截图与文档可恢复，历史证据与本轮结果区分。
+- [ ] 工厂/站点账本与已确认事实对齐；业务未接入项明确。
+- [ ] 交付改动清单、实际验证结果与后续事项。

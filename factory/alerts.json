@@ -3,14 +3,14 @@
     "key": "schedulerLiveness:WARNING",
     "check": "schedulerLiveness",
     "severity": "WARNING",
-    "message": "lastTrendingDiscovery 34639min ago — scheduler likely not running",
+    "message": "lastTrendingDiscovery 99437min ago — scheduler likely not running",
     "details": [
-      "lastTrendingDiscovery 34639min ago — scheduler likely not running"
+      "lastTrendingDiscovery 99437min ago — scheduler likely not running"
     ],
     "status": "active",
     "firstRaisedAt": "2026-08-10T06:18:26.645Z",
-    "lastRaisedAt": "2026-08-10T06:18:26.645Z",
-    "raiseCount": 1
+    "lastRaisedAt": "2026-09-24T06:16:28.552Z",
+    "raiseCount": 2
   },
   {
     "key": "buildArtifacts:BLOCKING",
@@ -39,9 +39,25 @@
     "details": [
       "Site SITE-015 exists in sites/ but not in registry.json"
     ],
-    "status": "active",
+    "status": "resolved",
     "firstRaisedAt": "2026-08-14T06:05:12.494Z",
     "lastRaisedAt": "2026-08-14T06:05:12.494Z",
-    "raiseCount": 1
+    "raiseCount": 1,
+    "resolvedAt": "2026-09-24T06:16:28.561Z"
+  },
+  {
+    "key": "stateConsistency:BLOCKING",
+    "check": "stateConsistency",
+    "severity": "BLOCKING",
+    "message": "2 consistency error(s), 0 fixable",
+    "details": [
+      "site-015-sim-racing-accessories: build-state.json missing",
+      "site-016-cycling-accessories: build-state.json missing"
+    ],
+    "status": "resolved",
+    "firstRaisedAt": "2026-09-24T06:16:28.555Z",
+    "lastRaisedAt": "2026-09-24T06:16:28.555Z",
+    "raiseCount": 1,
+    "resolvedAt": "2026-09-24T06:18:17.267Z"
   }
 ]

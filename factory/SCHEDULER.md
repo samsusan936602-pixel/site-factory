@@ -1,5 +1,7 @@
 # Factory Scheduler — 全自动建站调度器
 
+> **历史运行设计。** 当前账本仅覆盖到 014，而 001～016 已建设完成。启动前按 [FACTORY-HANDOFF-v11.md](../FACTORY-HANDOFF-v11.md) 对账并核对实际代码；下方“已授权自动部署”等文字不构成本轮运行/部署授权。有效质量标准为 [BUILD-STANDARDS.md](../BUILD-STANDARDS.md)。
+
 ## 工作模式
 
 ```

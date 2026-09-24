@@ -1,5 +1,7 @@
 # Site Factory — 工厂级交接文档 v10.0（15站收官版）
 
+> **历史版本。** SITE-001～016 现已由用户确认建设完成；当前入口为 [FACTORY-HANDOFF.md](./FACTORY-HANDOFF.md)，最新版本为 [v11](./FACTORY-HANDOFF-v11.md)。旧数量口径、推断材质、全图 eager、整体复制、固定工时和 READY_FOR_DEPLOY 解释已由 v11 复盘纠正。
+
 > 覆盖 SITE-001 至 SITE-015 全部建站经验、教训、流程优化。
 > 第一批 15 站已全部建设完毕（含全周期复盘反思）。
 > 用于在新对话中接续 SITE-016+ 建站工作。

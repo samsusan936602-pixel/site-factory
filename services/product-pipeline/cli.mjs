@@ -471,7 +471,16 @@ function buildSiteProduct(record, images) {
       image: variant.image || (images[0] ?? '')
     })),
     featured: false,
-    source: { url: record.sourceUrl, capturedAt: record.fetchedAt, status: 'temporary-source' }
+    source: { url: record.sourceUrl, capturedAt: record.fetchedAt, status: 'temporary-source' },
+    provenance: {
+      sourceUrl: record.sourceUrl,
+      sourceOrigin: record.sourceOrigin,
+      sourceType: record.sourceType,
+      sourceId: record.id,
+      fetchedAt: record.fetchedAt,
+      pipeline: { name: 'site-factory-product-pipeline', version: '2.0.0' },
+      rawSnapshotRef: record.sourceUrl, // canonical pointer to the raw record (JSON-LD / Shopify product)
+    }
   };
   return product;
 }

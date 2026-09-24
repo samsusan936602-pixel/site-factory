@@ -1,5 +1,7 @@
 # Codex 新对话提示词 — Site Factory v10.0（15站收官版，SITE-016+ 建站）
 
+> **历史提示词，不用于新一轮执行。** SITE-016 已完成；请使用 [CODEX-PROMPT-v11.md](./CODEX-PROMPT-v11.md) 或稳定入口 [CODEX-PROMPT.md](./CODEX-PROMPT.md)。下方历史命令与规则保留溯源。
+
 ## 复制以下全部内容到 Codex 全新对话框
 
 ```

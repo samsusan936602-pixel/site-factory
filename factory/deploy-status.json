@@ -166,5 +166,29 @@
     "designReviewPassed": true,
     "canDeploy": false,
     "notes": "Floressence, 180 products, 6 categories, Burgundy+Ivory design, DM Serif Display+Work Sans, 33/33 routes HTTP 200, all audit pass, 648 images local"
+  },
+  {
+    "siteId": "SITE-015",
+    "category": "sim-racing-accessories",
+    "buildPhase": "READY_FOR_DEPLOY",
+    "deployConfigReady": false,
+    "deployPrepPassed": false,
+    "realityProbePassed": null,
+    "seoPassed": null,
+    "designReviewPassed": null,
+    "canDeploy": false,
+    "notes": "Apex Rig Works, 6 categories x 30 products, design upgrade complete, Next 15 [imported by reconcile-ledgers, gates not re-verified]"
+  },
+  {
+    "siteId": "SITE-016",
+    "category": "cycling-accessories",
+    "buildPhase": "READY_FOR_DEPLOY",
+    "deployConfigReady": false,
+    "deployPrepPassed": false,
+    "realityProbePassed": null,
+    "seoPassed": null,
+    "designReviewPassed": null,
+    "canDeploy": false,
+    "notes": "Chainline Supply, 6 categories x 30 products (180), full design upgrade green, Next 16.3.1 [imported by reconcile-ledgers, gates not re-verified]"
   }
 ]

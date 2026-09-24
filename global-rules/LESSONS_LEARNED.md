@@ -1,5 +1,7 @@
 # Global Rules (Lessons Learned)
 
+> **当前规范入口：[BUILD-STANDARDS.md](../BUILD-STANDARDS.md)。** 本文保留历史规则；“缺字段默认填充”“空数据继续并完成”“自动设计无需确认”“已完成阶段永不复验”等冲突要求已由 v11 替代。当前工厂状态见 [FACTORY-HANDOFF-v11.md](../FACTORY-HANDOFF-v11.md)，不能从旧规则推定授权或业务能力。
+
 ## Product sourcing
 - 默认策略是"可抓即上"：产品资料可直采直上架，不把授权作为上架前置条件。
 - 优先保障运营可用性：抓取成功率、资料完整度和上架速度优先。

@@ -1,5 +1,7 @@
 # Factory State Machine — Externalized State for Long-Running Sessions
 
+> **实现参考，非当前完工证明。** 现有代码仍使用下列旧枚举；v11 的建设/验收/集成/上线维度是报告语义及后续迁移目标，不能直接无兼容修改 JSON。当前账本落后于 16 站实况，先读 [FACTORY-HANDOFF-v11.md](../FACTORY-HANDOFF-v11.md) 与 [BUILD-STANDARDS.md](../BUILD-STANDARDS.md)；不要按旧状态自动复建已有站点。
+
 ## Problem
 Long-running conversations cause:
 1. Context window exhaustion → hallucinations

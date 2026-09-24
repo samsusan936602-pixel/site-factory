@@ -1,7 +1,7 @@
 {
   "startedAt": "2026-07-29T04:53:04.779Z",
-  "lastCheckAt": "2026-08-10T06:30:05.354Z",
-  "checkCount": 8,
+  "lastCheckAt": "2026-09-24T06:18:17.276Z",
+  "checkCount": 11,
   "totalFixesApplied": 1,
   "consecutiveFailures": 0,
   "cooldownUntil": null,
@@ -52,12 +52,22 @@
       "key": "buildArtifacts:BLOCKING",
       "timestamp": "2026-08-10T06:26:57.271Z",
       "message": "6 site(s) with missing build artifacts"
+    },
+    {
+      "key": "schedulerLiveness:WARNING",
+      "timestamp": "2026-09-24T06:16:28.552Z",
+      "message": "lastTrendingDiscovery 99437min ago — scheduler likely not running"
+    },
+    {
+      "key": "stateConsistency:BLOCKING",
+      "timestamp": "2026-09-24T06:16:28.555Z",
+      "message": "2 consistency error(s), 0 fixable"
     }
   ],
   "lastResults": {
-    "cycle": 8,
-    "timestamp": "2026-08-10T06:30:05.354Z",
-    "duration": 250,
+    "cycle": 11,
+    "timestamp": "2026-09-24T06:18:17.276Z",
+    "duration": 119,
     "pass": 10,
     "warn": 1,
     "fail": 0,
